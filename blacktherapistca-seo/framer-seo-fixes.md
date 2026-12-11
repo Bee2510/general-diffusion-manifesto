@@ -57,10 +57,11 @@ This replaces the block the site already has. The changes:
 - adds `image`, `logo` and `sameAs` to the practice
 - adds `inLanguage` to the website entry
 
-Before you paste it:
-- **Fill in the image link.** Upload the share image, copy its Framer-hosted URL, and paste it over `REPLACE_WITH_SHARE_IMAGE_URL`. It's in the code twice.
-- **The `logo` points to the same share image.** Change it to your logo file if you have one.
-- **Office hours** can be added under the practice as `openingHoursSpecification` if you publish them.
+This version is ready to paste as is:
+- the `image` fields use Maya's headshot from the site
+- every service shows the $150 price, and the free 15-minute consultation is listed as a $0 service
+- there's no `logo` yet: add one when you have a square logo file
+- add office hours as `openingHoursSpecification` under the practice only if you publish them on the site
 
 ```html
 <script type="application/ld+json">
@@ -74,15 +75,31 @@ Before you paste it:
       "honorificSuffix": "LCSW",
       "jobTitle": "Licensed Clinical Social Worker",
       "identifier": "California LCSW #94834",
-      "image": "REPLACE_WITH_SHARE_IMAGE_URL",
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Southern California" },
-      "knowsAbout": ["Anxiety", "Depression", "Grief and loss", "Trauma", "Life transitions", "Relationships", "Culturally responsive therapy", "Cognitive behavioral therapy", "Motivational interviewing"],
-      "worksFor": { "@id": "https://www.blacktherapistca.com/#practice" },
+      "image": "https://framerusercontent.com/images/8Q1elUrVJalYOfa5tqk1Je4EYC8.jpg",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Southern California"
+      },
+      "knowsAbout": [
+        "Anxiety",
+        "Depression",
+        "Grief and loss",
+        "Trauma",
+        "Life transitions",
+        "Relationships",
+        "Culturally responsive therapy",
+        "Cognitive behavioral therapy",
+        "Motivational interviewing"
+      ],
+      "worksFor": {
+        "@id": "https://www.blacktherapistca.com/#practice"
+      },
       "url": "https://www.blacktherapistca.com/",
       "sameAs": [
         "https://www.psychologytoday.com/us/therapists/maya-peters-los-angeles-ca/1107795",
         "https://www.instagram.com/theblacklifecoach/"
-      ]
+      ],
+      "knowsLanguage": "en"
     },
     {
       "@type": "ProfessionalService",
@@ -90,8 +107,7 @@ Before you paste it:
       "name": "Maya Peters, LCSW",
       "description": "Online therapy in California with a Black Licensed Clinical Social Worker, plus separate, non-clinical life coaching.",
       "url": "https://www.blacktherapistca.com/",
-      "image": "REPLACE_WITH_SHARE_IMAGE_URL",
-      "logo": "REPLACE_WITH_SHARE_IMAGE_URL",
+      "image": "https://framerusercontent.com/images/8Q1elUrVJalYOfa5tqk1Je4EYC8.jpg",
       "telephone": "+1-310-292-6712",
       "priceRange": "$150",
       "address": {
@@ -102,18 +118,82 @@ Before you paste it:
         "postalCode": "90045",
         "addressCountry": "US"
       },
-      "areaServed": { "@type": "State", "name": "California" },
-      "founder": { "@id": "https://www.blacktherapistca.com/#maya-peters" },
+      "areaServed": {
+        "@type": "State",
+        "name": "California"
+      },
+      "founder": {
+        "@id": "https://www.blacktherapistca.com/#maya-peters"
+      },
       "sameAs": [
         "https://www.psychologytoday.com/us/therapists/maya-peters-los-angeles-ca/1107795",
         "https://www.instagram.com/theblacklifecoach/"
       ],
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online Individual Therapy", "url": "https://www.blacktherapistca.com/therapy", "areaServed": "California" }, "price": "150", "priceCurrency": "USD" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online Couples Therapy", "url": "https://www.blacktherapistca.com/therapy", "areaServed": "California" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online Family Therapy", "url": "https://www.blacktherapistca.com/therapy", "areaServed": "California" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online Child & Teen Therapy", "url": "https://www.blacktherapistca.com/therapy", "areaServed": "California" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online Life Coaching", "url": "https://www.blacktherapistca.com/coaching" }, "price": "150", "priceCurrency": "USD" }
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Individual Therapy",
+            "url": "https://www.blacktherapistca.com/therapy",
+            "areaServed": "California"
+          },
+          "price": "150",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Couples Therapy",
+            "url": "https://www.blacktherapistca.com/therapy",
+            "areaServed": "California"
+          },
+          "price": "150",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Family Therapy",
+            "url": "https://www.blacktherapistca.com/therapy",
+            "areaServed": "California"
+          },
+          "price": "150",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Child & Teen Therapy",
+            "url": "https://www.blacktherapistca.com/therapy",
+            "areaServed": "California"
+          },
+          "price": "150",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Online Life Coaching",
+            "url": "https://www.blacktherapistca.com/coaching"
+          },
+          "price": "150",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Free 15-minute consultation",
+            "url": "https://www.blacktherapistca.com/book-a-session"
+          },
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       ]
     },
     {
@@ -122,7 +202,9 @@ Before you paste it:
       "url": "https://www.blacktherapistca.com/",
       "name": "Maya Peters, LCSW — Black Therapist in California",
       "inLanguage": "en-US",
-      "publisher": { "@id": "https://www.blacktherapistca.com/#practice" }
+      "publisher": {
+        "@id": "https://www.blacktherapistca.com/#practice"
+      }
     }
   ]
 }
