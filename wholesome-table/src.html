@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#1E4D38" />
+<title>The Wholesome Table with Bola — Honest wellness guidance for Nigerian homes</title>
+<meta name="description" content="Education-first wellness guidance and genuine NeoLife products, delivered anywhere in Nigeria. Order on WhatsApp from an independent NeoLife distributor." />
+<link rel="icon" type="image/png" href="{{favicon}}" />
+<link rel="apple-touch-icon" href="{{favicon}}" />
+
+<!-- Social sharing previews (WhatsApp, Facebook, X) -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:site_name" content="The Wholesome Table with Bola" />
+<meta property="og:title" content="The Wholesome Table with Bola" />
+<meta property="og:description" content="Honest wellness guidance and genuine NeoLife products, delivered anywhere in Nigeria. Education first. No hype, ever." />
+<!-- When the site has a live address, add: <meta property="og:image" content="https://YOUR-DOMAIN/og.jpg"> and <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "The Wholesome Table with Bola",
+  "description": "Education-first wellness guidance and genuine NeoLife products, delivered anywhere in Nigeria. Operated by an independent NeoLife distributor.",
+  "telephone": "+2349068002166",
+  "areaServed": { "@type": "Country", "name": "Nigeria" },
+  "founder": { "@type": "Person", "name": "Abimbola" },
+  "sameAs": [
+    "https://www.instagram.com/wholesometablewithbola",
+    "https://www.facebook.com/wholesometablewithbola",
+    "https://www.tiktok.com/@wholesometablewithbola"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+2349068002166",
+    "contactType": "sales",
+    "availableLanguage": "English",
+    "url": "https://wa.me/2349068002166"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF5EA; --cream:#F4EAD8; --paper:#FFFDF8;
+    --green:#1E4D38; --green2:#2C6B4C; --leaf:#3E8A5F; --green-deep:#173B2A;
+    /* terra darkened from #BC5633 so small text passes WCAG AA (≥4.7:1 on every light surface) */
+    --terra:#A94A29; --terra-d:#8A3C20; --terra-tint:#F8E7DC;
+    --gold:#D9A441; --gold-text:#EBC373;
+    --ink:#2A241C; --muted:#6B6052; --line:#E7DCC8; --on-green:#CBE0D2;
+    /* WhatsApp green darkened from #1FA855 (3.1:1) to pass AA with white text (5.0:1) */
+    --wa:#15803D; --wa-d:#116B33;
+    --radius:20px;
+    --shadow-sm:0 2px 8px rgba(42,36,28,.06);
+    --shadow-md:0 16px 40px rgba(42,36,28,.12);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --header-h:72px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.08;margin:0;color:var(--green);text-wrap:balance}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  section{padding:84px 0}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+  .on-dark .eyebrow{color:var(--gold-text)}
+  .lede{color:var(--muted);font-size:18px;max-width:640px}
+  .lede a{color:var(--green);font-weight:700;text-underline-offset:3px}
+  .lede a:hover{color:var(--terra)}
+
+  /* accessibility */
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--green);color:var(--ivory);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .2s var(--ease)}
+  .skip:focus{top:12px}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+  .on-dark :focus-visible,footer :focus-visible{outline-color:var(--gold-text)}
+  .btn:focus-visible,.chip:focus-visible{border-radius:999px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;
+    font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .18s var(--ease),background-color .18s ease,color .18s ease,box-shadow .18s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(21,128,61,.22)}
+  .btn-wa:hover{background:var(--wa-d);box-shadow:0 10px 24px rgba(21,128,61,.3)}
+  .btn-ghost{background:transparent;border-color:var(--green);color:var(--green)}
+  .btn-ghost:hover{background:var(--green);color:var(--ivory)}
+  .on-dark .btn-ghost{border-color:var(--ivory);color:var(--ivory)}
+  .on-dark .btn-ghost:hover{background:var(--ivory);color:var(--green)}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,245,234,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+  header.scrolled{box-shadow:0 8px 24px rgba(42,36,28,.08)}
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1160px;margin:0 auto;min-height:var(--header-h)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;border-radius:12px}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--paper)}
+  .brand b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;color:var(--green);line-height:1.1;display:block}
+  .brand span{font-size:13px;color:var(--terra);font-weight:600}
+  .nav nav{display:flex;gap:26px}
+  .nav nav a{text-decoration:none;font-weight:600;font-size:15.5px;color:var(--ink);padding:8px 2px;position:relative}
+  .nav nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:2px;background:var(--terra);
+    transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav nav a:hover{color:var(--terra)}
+  .nav nav a:hover::after,.nav nav a[aria-current="true"]::after{transform:scaleX(1)}
+  .nav nav a[aria-current="true"]{color:var(--terra)}
+  .nav .btn{min-height:44px;padding:9px 20px;font-size:15px}
+  .burger{display:none;background:none;border:0;padding:10px;cursor:pointer;min-width:44px;min-height:44px;border-radius:10px}
+  .burger span{display:block;width:24px;height:2.5px;background:var(--green);margin:5px 0;border-radius:2px;transition:transform .25s var(--ease),opacity .2s ease}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 22px 18px}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:0 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .mobile-menu a.btn{margin-top:14px;border-bottom:0;justify-content:center;width:100%}
+  .mobile-menu.open{display:block;animation:drop .22s var(--ease)}
+  @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  /* hero */
+  .hero{padding:56px 0 84px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;letter-spacing:-.015em;margin-top:12px}
+  .hero h1 em{font-style:normal;color:var(--terra)}
+  .hero .lede{margin:22px 0 30px;font-size:19px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:34px 0 0;padding:0;font-size:14.5px;font-weight:600;color:var(--green)}
+  .trust li{list-style:none;display:flex;gap:8px;align-items:center}
+  .trust svg{width:18px;height:18px;color:var(--leaf);flex:none}
+  .hero-photo{position:relative;isolation:isolate}
+  .hero-photo img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:top;border-radius:180px 180px var(--radius) var(--radius);background:var(--cream)}
+  .hero-photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--gold);border-radius:180px 180px var(--radius) var(--radius);z-index:-1}
+  .host-chip{position:absolute;left:-14px;bottom:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:13px 18px;box-shadow:0 14px 34px rgba(42,36,28,.14);max-width:270px}
+  .host-chip b{color:var(--green);font-family:"Bricolage Grotesque",sans-serif}
+  .host-chip p{font-size:14px;color:var(--muted);line-height:1.45}
+
+  /* promise strip */
+  .promise{background:var(--green);color:var(--ivory)}
+  .promise h2{color:var(--ivory);font-size:clamp(28px,3.6vw,40px);max-width:780px;margin-top:10px}
+  .promise .lede{color:var(--on-green);margin-top:14px}
+  .commitments{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .commitment{background:rgba(251,245,234,.07);border:1px solid rgba(251,245,234,.18);border-radius:var(--radius);padding:26px}
+  .commitment .num{font-family:"Bricolage Grotesque",sans-serif;font-size:15px;font-weight:800;color:var(--gold-text);letter-spacing:.1em}
+  .commitment h3{color:var(--ivory);font-size:21px;margin:10px 0 8px}
+  .commitment p{color:var(--on-green);font-size:15.5px}
+
+  /* section heads */
+  .head{max-width:720px;margin-bottom:42px}
+  .head h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:10px 0 14px;letter-spacing:-.01em}
+
+  /* shared card hover (only on devices with real hover) */
+  .topic,.product,.routine{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s ease}
+  @media(hover:hover){
+    .topic:hover,.product:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  }
+
+  /* learn */
+  .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .topic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)}
+  .topic .icon{width:48px;height:48px;border-radius:14px;background:var(--cream);display:grid;place-items:center;color:var(--terra)}
+  .topic .icon svg{width:26px;height:26px}
+  .topic h3{font-size:21px}
+  .topic p{color:var(--muted);font-size:15.5px;flex:1}
+  .topic a{font-weight:700;color:var(--green2);text-decoration:none;font-size:15px;padding:10px 0 2px;display:inline-flex;gap:6px;align-items:center;align-self:flex-start}
+  .topic a span{transition:transform .2s var(--ease)}
+  .topic a:hover{color:var(--terra)}
+  .topic a:hover span{transform:translateX(4px)}
+  .learn-media{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .learn-media figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--cream)}
+  .learn-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .6s var(--ease)}
+  @media(hover:hover){.learn-media figure:hover img{transform:scale(1.03)}}
+
+  /* routine picker + routines */
+  .routines-sec{background:var(--cream)}
+  .picker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .picker p{width:100%;font-weight:700;color:var(--green);margin-bottom:2px}
+  .chip{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--green);background:transparent;
+    font-family:inherit;font-weight:700;font-size:15px;color:var(--green);cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    transition:background-color .18s ease,color .18s ease,transform .18s var(--ease)}
+  .chip:hover{background:rgba(30,77,56,.08)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--green);color:var(--ivory)}
+  .chip[aria-pressed="true"]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .routines{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .routine{background:var(--paper);border:2px solid transparent;border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);scroll-margin-top:calc(var(--header-h) + 24px)}
+  .routine.highlight{border-color:var(--terra);box-shadow:0 16px 40px rgba(169,74,41,.18)}
+  .routine.dim{opacity:.6}
+  .routine .tag{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--terra);background:var(--terra-tint);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .routine h3{font-size:25px;margin-bottom:8px}
+  .routine>p{color:var(--muted);font-size:15.5px}
+  .routine ul{margin:16px 0;padding:0;list-style:none;flex:1}
+  .routine li{padding:9px 0;border-top:1px dashed var(--line);font-size:15.5px;display:flex;gap:10px}
+  .routine li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
+  .routine li.note::before{background:var(--terra)}
+  .routine .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+  .price{font-family:"Bricolage Grotesque",sans-serif;color:var(--green);font-size:19px;font-weight:800}
+  .price small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:13px;color:var(--muted)}
+  .routine .btn{min-height:46px;padding:10px 20px;font-size:15px}
+  .fineprint{font-size:14px;color:var(--muted);margin-top:24px;max-width:760px}
+
+  /* products */
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .product{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+  .product .ph{background:#fff;height:230px;display:grid;place-items:center;padding:18px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .product .ph img{max-height:194px;max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;transition:transform .4s var(--ease)}
+  @media(hover:hover){.product:hover .ph img{transform:scale(1.05)}}
+  .product .body{padding:20px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .product h3{font-size:19px}
+  .product .size{font-size:13px;font-weight:700;color:var(--terra);letter-spacing:.04em;text-transform:uppercase}
+  .product p{color:var(--muted);font-size:14.5px}
+  .product .desc{flex:1}
+  .product .btn{align-self:stretch;min-height:46px;padding:9px 18px;font-size:14.5px;margin-top:10px}
+  .shelf-note{margin-top:26px;background:var(--paper);border:1px dashed var(--gold);border-radius:var(--radius);padding:22px 26px;
+    display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .shelf-note p{max-width:680px;color:var(--muted);font-size:15.5px}
+  .shelf-note b{color:var(--green)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .about-grid img{border-radius:var(--radius);aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--cream)}
+  .about h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin:10px 0 16px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about p b{color:var(--ink)}
+  .creds{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 20px;padding:0;list-style:none}
+  .creds li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--green)}
+  .sig{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;color:var(--terra);font-weight:700}
+
+  /* order steps */
+  .steps-sec{background:var(--green);color:var(--ivory)}
+  .steps-sec h2{color:var(--ivory)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:8px 0 0;padding:0;list-style:none;counter-reset:step}
+  .step{border-top:2px solid rgba(251,245,234,.25);padding-top:20px;position:relative}
+  .step::before{content:"";position:absolute;top:-2px;left:0;width:44px;height:2px;background:var(--gold)}
+  .step .n{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:800;color:var(--gold-text);line-height:1.2}
+  .step h3{color:var(--ivory);font-size:19px;margin:8px 0 6px}
+  .step p{color:var(--on-green);font-size:15px}
+  .step a{color:var(--ivory);font-weight:700;white-space:nowrap}
+  .steps-cta{margin-top:44px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .steps-cta p{color:var(--on-green)}
+  .steps-cta p a{color:var(--ivory);font-weight:700;text-underline-offset:3px}
+
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start}
+  .faq-aside{position:sticky;top:calc(var(--header-h) + 24px)}
+  .faq-aside .head{margin-bottom:22px}
+  .faq-aside p.lede{font-size:16px}
+  .faq-aside .btn{margin-top:20px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:700;color:var(--green);font-size:17.5px;padding:20px 48px 20px 2px;position:relative;list-style:none;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--terra)}
+  summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;margin-top:-9px;
+    border-right:2.5px solid var(--terra);border-bottom:2.5px solid var(--terra);transform:rotate(45deg);transition:transform .25s var(--ease)}
+  details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+  details p{color:var(--muted);padding:0 2px 22px;max-width:700px}
+  details[open] p{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* footer */
+  footer{background:var(--green-deep);color:var(--on-green);padding:64px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+  footer h3{color:var(--ivory);font-size:19px;margin-bottom:14px}
+  footer p,footer li{font-size:15px}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin-bottom:6px}
+  footer a{text-decoration:none;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--gold-text);text-decoration:underline;text-underline-offset:3px}
+  footer .btn{margin-top:18px}
+  .disclosure{border-top:1px solid rgba(251,245,234,.2);margin-top:44px;padding-top:24px;font-size:13.5px;color:#9DBFA9;max-width:900px}
+  .copy{margin-top:18px;font-size:13.5px;color:#9DBFA9}
+
+  /* floating WhatsApp (mobile only; appears after the hero, hides over the footer) */
+  .float-wa{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;
+    background:var(--wa);color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none;
+    display:none;align-items:center;gap:9px;box-shadow:0 14px 34px rgba(23,59,42,.35);min-height:52px;
+    opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s ease,transform .3s var(--ease)}
+  .float-wa.show{opacity:1;transform:none;pointer-events:auto}
+  .menu-open .float-wa.show{opacity:0;pointer-events:none}
+  .float-wa svg{width:22px;height:22px}
+
+  /* scroll reveal: only when JS runs and the visitor hasn't asked for reduced motion */
+  @media(prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s var(--ease)}
+    .js .reveal.in{opacity:1;transform:none}
+  }
+
+  @media(max-width:960px){
+    .nav nav{display:none}
+    .burger{display:block}
+    .nav > .btn{display:none}
+    .hero-grid,.about-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
+    .faq-aside{position:static}
+    .hero-photo{max-width:460px}
+    .commitments,.topics{grid-template-columns:1fr 1fr}
+    .products{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:32px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .about-grid img{max-width:420px}
+  }
+  @media(max-width:620px){
+    :root{--header-h:66px}
+    body{font-size:16.5px}
+    section{padding:60px 0}
+    .nav{padding:10px 18px}
+    .wrap{padding:0 18px}
+    .commitments,.topics,.routines,.learn-media,.foot-grid,.steps{grid-template-columns:1fr}
+    .products{grid-template-columns:1fr}
+    .product .ph{height:250px}
+    .routine{padding:24px}
+    .routine h3{font-size:22px}
+    .routine .foot .btn{width:100%}
+    .host-chip{left:10px;right:10px;max-width:none}
+    .float-wa{display:inline-flex}
+    .hero{padding-top:28px}
+    .hero-ctas .btn{flex:1 1 100%}
+    .hero-photo::after{inset:10px -8px -10px 8px}
+    .shelf-note .btn{width:100%}
+    footer{padding-bottom:110px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- One WhatsApp icon, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<a class="skip" href="#content">Skip to content</a>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="The Wholesome Table with Bola — back to top">
+      <img src="{{logo}}" alt="" width="46" height="46">
+      <span><b>The Wholesome Table</b><span>with Bola</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#learn">Learn</a>
+      <a href="#routines">Routines</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Bola</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%20found%20The%20Wholesome%20Table%20and%20I%27d%20like%20to%20ask%20about%20a%20product." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      Order on WhatsApp
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#learn">Learn</a>
+    <a href="#routines">Routines</a>
+    <a href="#products">Products</a>
+    <a href="#about">About Bola</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%20found%20The%20Wholesome%20Table%20and%20I%27d%20like%20to%20ask%20about%20a%20product." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      Order on WhatsApp
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+<div id="content" tabindex="-1"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Welcome to the table</p>
+        <h1>Pull up a chair. Let&rsquo;s talk about <em>feeling well</em>, every&nbsp;day.</h1>
+        <p class="lede">Honest wellness guidance for Nigerian homes — simple food, gentle movement, and genuine NeoLife products when they truly fit your routine. Education first. Selling second. No hype, ever.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20some%20guidance%20on%20choosing%20the%20right%20routine." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            Chat with Bola
+          </a>
+          <a class="btn btn-ghost" href="#routines">Find my routine</a>
+        </div>
+        <ul class="trust">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Genuine, sealed products</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Delivered anywhere in Nigeria</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Price confirmed before you pay</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Independent NeoLife distributor</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="{{hero}}" width="733" height="1100" fetchpriority="high" decoding="async"
+             alt="Temi, host of The Wholesome Table, smiling at a wooden table with a bowl of oranges">
+        <div class="host-chip">
+          <b>Meet Temi, your host</b>
+          <p>She teaches at this table every week — heart, joints, digestion, hydration and the family plate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMISE -->
+  <section class="promise on-dark" aria-labelledby="promise-h">
+    <div class="wrap">
+      <p class="eyebrow">Our promise</p>
+      <h2 id="promise-h">Honest guidance, genuine products, delivered anywhere in Nigeria — from someone who uses them himself.</h2>
+      <p class="lede">Bola used these products for over two years before ever offering them to anyone else. That order matters, and it shapes everything at this table.</p>
+      <div class="commitments">
+        <div class="commitment reveal">
+          <p class="num">01</p>
+          <h3>Education before selling</h3>
+          <p>Every lesson teaches something useful first. If a product is mentioned, it is because it genuinely fits the lesson — never the other way round.</p>
+        </div>
+        <div class="commitment reveal">
+          <p class="num">02</p>
+          <h3>Genuine, sealed, in date</h3>
+          <p>Products come through official NeoLife channels, sealed and in date. You see the expiry date before you pay, and the price is stated upfront.</p>
+        </div>
+        <div class="commitment reveal">
+          <p class="num">03</p>
+          <h3>No hype, ever</h3>
+          <p>No cure claims, no income promises, no pressure. If one product is enough, we say so. If you should see a doctor instead, we say that too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" aria-labelledby="learn-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Learn with Temi</p>
+        <h2 id="learn-h">Food first. Routine second.</h2>
+        <p class="lede">Short, practical lessons for busy Nigerian homes — what to put on the plate, how to move, and where a supplement honestly fits. Follow along on <a href="https://www.instagram.com/wholesometablewithbola" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/wholesometablewithbola" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.tiktok.com/@wholesometablewithbola" target="_blank" rel="noopener">TikTok</a> at <b>@wholesometablewithbola</b>.</p>
+      </div>
+      <div class="topics">
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C12 21 4 15.5 4 9.6 4 6.5 6.4 4 9.4 4c1.1 0 2 .4 2.6 1 .6-.6 1.5-1 2.6-1C17.6 4 20 6.5 20 9.6 20 15.5 12 21 12 21Z"/></svg></div>
+          <h3>Caring for your heart</h3>
+          <p>Starting with your plate: colourful vegetables, good fats, less salt and sugar — and the daily nutrients that support a heart-health routine.</p>
+          <a href="https://wa.me/2349068002166?text=HEART%20%E2%80%94%20please%20send%20me%20the%20heart%20routine%20options." target="_blank" rel="noopener">Ask about the heart routine <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="m13 8-2.5 5L13 15l1 5M10.5 13 7 15.5M13 8l3 2.5 2.5 1"/></svg></div>
+          <h3>Joints &amp; everyday movement</h3>
+          <p>Stairs, market walks, long days on your feet. Gentle stretches, sensible movement, and nutrition that supports joint comfort and flexibility.</p>
+          <a href="https://wa.me/2349068002166?text=JOINTS%20%E2%80%94%20please%20send%20me%20the%20joint%20comfort%20routine%20options." target="_blank" rel="noopener">Ask about the joint routine <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11Z"/></svg></div>
+          <h3>Hydration &amp; harmattan</h3>
+          <p>Dry air, dusty throats, tired skin. How much water you really need, and simple drinks that make staying hydrated easier in this season.</p>
+          <a href="https://wa.me/2349068002166?text=ALOE%20%E2%80%94%20please%20tell%20me%20about%20Aloe%20Vera%20Plus." target="_blank" rel="noopener">Ask about Aloe Vera Plus <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1.5 1.5-1.5 1.5-3M13 7c0-1.5 1.5-1.5 1.5-3"/></svg></div>
+          <h3>Digestion &amp; fibre</h3>
+          <p>Feeling heavy after meals is often a fibre story. Beans, vegetables, whole grains — and a simple daily routine to support regularity.</p>
+          <a href="https://wa.me/2349068002166?text=DIGESTION%20%E2%80%94%20please%20send%20me%20the%20digestion%20routine%20options." target="_blank" rel="noopener">Ask about the digestion routine <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg></div>
+          <h3>Sleep &amp; rest</h3>
+          <p>Busy minds, late meals, early mornings. Evening habits that help your body wind down — no miracle promises, just what actually helps.</p>
+          <a href="https://wa.me/2349068002166?text=SLEEP%20%E2%80%94%20I%27d%20like%20the%20sleep%20and%20rest%20tips." target="_blank" rel="noopener">Get the rest tips <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="topic reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M18.6 15.4c1.1.9 1.8 2.4 2 4.6"/></svg></div>
+          <h3>The family plate</h3>
+          <p>Feeding the whole house well on a real budget: Nigerian foods that carry their weight, and where the gaps usually hide.</p>
+          <a href="https://wa.me/2349068002166?text=FAMILY%20%E2%80%94%20please%20send%20me%20family%20nutrition%20options." target="_blank" rel="noopener">Ask about family options <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="learn-media">
+        <figure class="reveal"><img src="{{learn-plate}}" width="1100" height="1100" loading="lazy" decoding="async" alt="A wholesome plate of grilled fish, rice, vegetables and fruit — care for your heart, starting with your plate"></figure>
+        <figure class="reveal"><img src="{{learn-aloe}}" width="1100" height="1100" loading="lazy" decoding="async" alt="Aloe Vera Plus drink shared at the table during harmattan season"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTINES -->
+  <section class="routines-sec" id="routines" aria-labelledby="routines-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Start where you are</p>
+        <h2 id="routines-h">Sound familiar?</h2>
+        <p class="lede">Skipping meals, eating late, sleeping badly, joints that complain on the stairs, a heavy stomach after eating. You don&rsquo;t need a shelf of products — you need one simple routine that fits your life. Pick what sounds like you:</p>
+      </div>
+      <div class="picker" role="group" aria-labelledby="picker-label">
+        <p id="picker-label">I want support with&hellip;</p>
+        <button class="chip" type="button" data-target="routine-foundation" aria-pressed="false" aria-controls="routine-foundation">Daily energy &amp; nutrition gaps</button>
+        <button class="chip" type="button" data-target="routine-joints" aria-pressed="false" aria-controls="routine-joints">Stiff, uncomfortable joints</button>
+        <button class="chip" type="button" data-target="routine-heart" aria-pressed="false" aria-controls="routine-heart">Heart &amp; brain health</button>
+        <button class="chip" type="button" data-target="routine-digestion" aria-pressed="false" aria-controls="routine-digestion">Digestion &amp; feeling heavy</button>
+      </div>
+      <p class="sr-only" aria-live="polite" id="pickerStatus"></p>
+      <div class="routines">
+        <article class="routine reveal" id="routine-foundation">
+          <span class="tag">Daily Foundation</span>
+          <h3>One simple morning routine to cover your daily nutrition bases</h3>
+          <p>For busy professionals and anyone who knows their diet has gaps. Whole-grain lipids and sterols, carotenoids, omega-3 and essential vitamins and minerals — in the amounts on the label.</p>
+          <ul>
+            <li><span><b>Starter:</b> Tre-en-en Grain Concentrates + Aloe Vera Plus</span></li>
+            <li><span><b>Premium:</b> Pro Vitality+ daily sachets + Aloe Vera Plus — Bola&rsquo;s own routine; one sachet he can carry to work</span></li>
+            <li><span>Lasts about a month. We remind you before you run out — no pressure</span></li>
+          </ul>
+          <div class="foot">
+            <p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=FOUNDATION%20%E2%80%94%20please%20send%20me%20the%20Daily%20Foundation%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order this routine</a>
+          </div>
+        </article>
+        <article class="routine reveal" id="routine-joints">
+          <span class="tag">Joint Comfort &amp; Active Living</span>
+          <h3>Support joint comfort and flexibility, so you can keep moving</h3>
+          <p>For traders, teachers, drivers and anyone on their feet all day. Glucosamine plus an herbal comfort complex, paired with calcium and magnesium for bone support — a routine, not a promise.</p>
+          <ul>
+            <li><span><b>Starter:</b> Full Motion (90 tablets)</span></li>
+            <li><span><b>Core:</b> Full Motion + Chelated Cal-Mag</span></li>
+            <li class="note"><span><b>Allergy note:</b> Full Motion&rsquo;s glucosamine is shellfish-derived — tell us about any allergy</span></li>
+          </ul>
+          <div class="foot">
+            <p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=JOINTS%20%E2%80%94%20please%20send%20me%20the%20Joint%20Comfort%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order this routine</a>
+          </div>
+        </article>
+        <article class="routine reveal" id="routine-heart">
+          <span class="tag">Heart &amp; Brain Routine</span>
+          <h3>A daily routine that supports heart health and brain function</h3>
+          <p>For those thinking long-term. Omega-3s, garlic allium, lipotropic nutrients and CoQ10 — label amounts, approved claims, no scare tactics.</p>
+          <ul>
+            <li><span><b>Starter:</b> Garlic Allium Complex + Lipotropic Adjunct</span></li>
+            <li><span><b>Add:</b> Omega-3 Salmon Oil Plus — Bola uses it himself</span></li>
+            <li class="note"><span><b>Please note:</b> on medication or preparing for surgery? Talk to your doctor or pharmacist first</span></li>
+          </ul>
+          <div class="foot">
+            <p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=HEART%20%E2%80%94%20please%20send%20me%20the%20Heart%20%26%20Brain%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order this routine</a>
+          </div>
+        </article>
+        <article class="routine reveal" id="routine-digestion">
+          <span class="tag">Digestion &amp; Fibre Routine</span>
+          <h3>Feel lighter in your routine: fibre + aloe, every day</h3>
+          <p>For low-fibre diets and heavy after-meal feelings. Fibre to support regularity and fullness, Aloe Vera Plus to soothe the digestive system — Bola&rsquo;s monthly favourite, bought every month without fail.</p>
+          <ul>
+            <li><span><b>Starter:</b> Aloe Vera Plus, 1 litre (orange)</span></li>
+            <li><span><b>Core:</b> Aloe Vera Plus + Fibre Tablets</span></li>
+            <li><span>A refreshing daily drink for harmattan days and festive tables alike</span></li>
+          </ul>
+          <div class="foot">
+            <p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=DIGESTION%20%E2%80%94%20please%20send%20me%20the%20Digestion%20%26%20Fibre%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order this routine</a>
+          </div>
+        </article>
+      </div>
+      <p class="fineprint">Current prices are always confirmed with you on WhatsApp before you pay — together with delivery cost to your state. No hidden charges. Supplements support a healthy routine; they do not diagnose, treat, cure or prevent any disease. If you are pregnant, breastfeeding, on medication, or have a persistent health concern, please talk to your healthcare provider first.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">On the table</p>
+        <h2 id="products-h">The products Bola actually uses</h2>
+        <p class="lede">Start with one, if one is enough. Every order is genuine, sealed and in date, sourced through official NeoLife channels — and we follow up after it arrives.</p>
+      </div>
+      <div class="products">
+        <article class="product reveal">
+          <div class="ph"><img src="{{p-aloe}}" width="440" height="440" loading="lazy" decoding="async" alt="NeoLife Aloe Vera Plus orange drink, 1 litre bottle"></div>
+          <div class="body">
+            <p class="size">1 litre · Orange</p>
+            <h3>Aloe Vera Plus</h3>
+            <p class="desc">Bola&rsquo;s all-time favourite. A refreshing orange-flavoured aloe drink with a herbal tea blend, made to soothe the digestive system and make daily hydration easy.</p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Aloe%20Vera%20Plus%20(1%20litre).%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Aloe Vera Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="ph"><img src="{{p-provitality}}" width="440" height="440" loading="lazy" decoding="async" alt="NeoLife Pro Vitality daily whole food nutrition, box of 30 sachets"></div>
+          <div class="body">
+            <p class="size">30 daily sachets</p>
+            <h3>Pro Vitality+</h3>
+            <p class="desc">Daily whole-food nutrition in one sachet: Tre-en-en grain concentrates, carotenoids, omega-3s and essential vitamins and minerals. Bola carries his to work.</p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Pro%20Vitality%2B.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Pro Vitality+ on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="ph"><img src="{{p-omega}}" width="240" height="429" loading="lazy" decoding="async" alt="NeoLife Omega-3 Salmon Oil Plus, 90 capsules"></div>
+          <div class="body">
+            <p class="size">90 capsules</p>
+            <h3>Omega-3 Salmon Oil&nbsp;Plus</h3>
+            <p class="desc">Eight omega-3 fatty acids from pure salmon oil and concentrated fish oils, screened for contaminants — daily support for heart and brain health routines.</p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Omega-3%20Salmon%20Oil%20Plus.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Omega-3 Salmon Oil Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          </div>
+        </article>
+        <article class="product reveal">
+          <div class="ph"><img src="{{p-fullmotion}}" width="280" height="441" loading="lazy" decoding="async" alt="NeoLife Full Motion glucosamine complex, 90 tablets"></div>
+          <div class="body">
+            <p class="size">90 tablets</p>
+            <h3>Full Motion</h3>
+            <p class="desc">A glucosamine complex with an herbal comfort blend, formulated to help promote joint comfort, flexibility and mobility for active days.</p>
+            <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Full%20Motion.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Full Motion on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          </div>
+        </article>
+      </div>
+      <div class="shelf-note">
+        <p><b>Looking for something else?</b> Tre-en-en, Cal-Mag, PhytoDefence, NeoLifeShake, children&rsquo;s nutrition, Nutriance personal care and home care are all available to order. Tell Bola what you need — if it isn&rsquo;t right for you, he&rsquo;ll say so.</p>
+        <a class="btn btn-ghost" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20looking%20for%20a%20specific%20NeoLife%20product." target="_blank" rel="noopener">Ask for a product</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-h" style="padding-top:12px">
+    <div class="wrap about-grid">
+      <img class="reveal" src="{{about-logo}}" width="960" height="960" loading="lazy" decoding="async" alt="The Wholesome Table with Bola logo — two embracing arcs, a leaf and a seed">
+      <div>
+        <p class="eyebrow">About Bola</p>
+        <h2 id="about-h">I used these products for two years before I ever tried to sell them.</h2>
+        <ul class="creds">
+          <li>Environmental Health Science</li>
+          <li>2+ years a NeoLife user</li>
+          <li>Personal follow-up</li>
+        </ul>
+        <p>I&rsquo;m <b>Abimbola — Bola</b>. My background is in <b>Environmental Health Science</b>, and for over two years NeoLife products were simply part of my own routine: Pro Vitality in my bag on work days, Aloe Vera Plus in the fridge every single month.</p>
+        <p>The Wholesome Table is where that personal routine becomes honest guidance for other Nigerian homes. Temi hosts our lessons; I handle your questions, your order, and your follow-up personally — <b>delivered anywhere in Nigeria</b>, from Lagos to Akure and everywhere between.</p>
+        <p>Most sellers disappear after payment. Here, you get checked on: did it arrive, is the routine working, are you about to run out? That is what sitting at this table means.</p>
+        <p class="sig">— Bola, independent NeoLife distributor</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER STEPS -->
+  <section class="steps-sec on-dark" id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Ordering is simple</p>
+        <h2 id="order-h">From this page to your door, in four steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal"><p class="n" aria-hidden="true">1</p><h3>Message on WhatsApp</h3><p>Tap any order button, or send a keyword like FOUNDATION, JOINTS, HEART or ALOE to <a href="https://wa.me/2349068002166" target="_blank" rel="noopener">+234 906 800 2166</a>.</p></li>
+        <li class="step reveal"><p class="n" aria-hidden="true">2</p><h3>Confirm product &amp; price</h3><p>We agree the right routine, current price, delivery cost and expiry date — clearly, before you pay anything.</p></li>
+        <li class="step reveal"><p class="n" aria-hidden="true">3</p><h3>Pay &amp; we dispatch</h3><p>Genuine, sealed stock through official channels, delivered anywhere in Nigeria.</p></li>
+        <li class="step reveal"><p class="n" aria-hidden="true">4</p><h3>We follow up</h3><p>We check it arrived, check the routine is working, and remind you before you run out. No pressure, ever.</p></li>
+      </ol>
+      <div class="steps-cta">
+        <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20ready%20to%20order.%20Please%20help%20me%20choose%20the%20right%20routine." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>
+          Start my order
+        </a>
+        <p>Prefer to learn first? Follow Temi&rsquo;s weekly lessons at <a href="https://www.instagram.com/wholesometablewithbola" target="_blank" rel="noopener">@wholesometablewithbola</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div class="faq-aside">
+        <div class="head">
+          <p class="eyebrow">Questions, answered plainly</p>
+          <h2 id="faq-h">Before you order</h2>
+        </div>
+        <p class="lede">Don&rsquo;t see your question? Ask Bola directly — you&rsquo;ll get a straight answer, even if it&rsquo;s &ldquo;you don&rsquo;t need this.&rdquo;</p>
+        <a class="btn btn-ghost" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%20have%20a%20question%20before%20I%20order." target="_blank" rel="noopener">Ask a question</a>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Are these genuine NeoLife products?</summary>
+          <p>Yes. Products are sourced through official NeoLife channels, sealed and in date. The expiry date is shown to you before you pay. The Wholesome Table is run by an independent NeoLife distributor — not an official NeoLife account.</p>
+        </details>
+        <details>
+          <summary>Where do you deliver?</summary>
+          <p>Anywhere in Nigeria — Lagos, Akure, Abuja, Port Harcourt and everywhere between. Delivery cost and timing for your state are confirmed on WhatsApp before payment.</p>
+        </details>
+        <details>
+          <summary>How do I know which routine is right for me?</summary>
+          <p>Message Bola on WhatsApp and say what you&rsquo;re facing — low energy days, stiff joints, digestion, heart-health routine. You&rsquo;ll get honest guidance based on what each product officially supports, and if one product is enough, that&rsquo;s what you&rsquo;ll be told.</p>
+        </details>
+        <details>
+          <summary>Will these products treat my health condition?</summary>
+          <p>No supplement should be sold to you that way. These products support everyday nutrition and healthy routines; they do not diagnose, treat, cure or prevent disease. For any health condition or persistent symptoms, please see your doctor — and check with them or your pharmacist before starting a supplement if you are pregnant, breastfeeding or on medication.</p>
+        </details>
+        <details>
+          <summary>How much does delivery cost, and how do I pay?</summary>
+          <p>It depends on your location and order size, so it is confirmed clearly on WhatsApp together with the current product price — before you pay anything. No hidden charges, no fake urgency.</p>
+        </details>
+        <details>
+          <summary>What happens after I order?</summary>
+          <p>We confirm dispatch, check the product arrived safely, and check in on how the routine is going. Most routines last about a month, so we&rsquo;ll remind you before you run out — you decide, no pressure.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>The Wholesome Table with Bola</h3>
+        <p>Honest wellness guidance for Nigerian homes. Food first, routine second — genuine products, delivered nationwide.</p>
+        <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%20found%20The%20Wholesome%20Table%20and%20I%27d%20like%20to%20order." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#learn">Learn with Temi</a></li>
+          <li><a href="#routines">Routines</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About Bola</a></li>
+          <li><a href="#order">How to order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Talk to us</h3>
+        <ul>
+          <li><a href="https://wa.me/2349068002166" target="_blank" rel="noopener">WhatsApp: +234 906 800 2166</a></li>
+          <li><a href="https://www.instagram.com/wholesometablewithbola" target="_blank" rel="noopener">Instagram: @wholesometablewithbola</a></li>
+          <li><a href="https://www.facebook.com/wholesometablewithbola" target="_blank" rel="noopener">Facebook: The Wholesome Table</a></li>
+          <li><a href="https://www.tiktok.com/@wholesometablewithbola" target="_blank" rel="noopener">TikTok: @wholesometablewithbola</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclosure"><b>Independent distributor disclosure:</b> The Wholesome Table with Bola is operated by an independent NeoLife distributor and is not an official NeoLife website or account. Product statements on this page reflect approved NeoLife structure/function language. These products are not intended to diagnose, treat, cure or prevent any disease. Always read the label, and consult your healthcare provider about your personal health concerns. Prices are confirmed before payment.</p>
+    <p class="copy">&copy; <span id="year">2026</span> The Wholesome Table with Bola</p>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%20found%20The%20Wholesome%20Table%20and%20I%27d%20like%20to%20order." target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  Order on WhatsApp
+</a>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  doc.classList.add('js');
+
+  /* ---- mobile menu ---- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); }
+  });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+
+  /* ---- header shadow once scrolled ---- */
+  var header = document.getElementById('siteHeader');
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- routine picker ---- */
+  var chips = document.querySelectorAll('.chip');
+  var routines = document.querySelectorAll('.routine');
+  var status = document.getElementById('pickerStatus');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var wasPressed = chip.getAttribute('aria-pressed') === 'true';
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      routines.forEach(function (r) { r.classList.remove('highlight', 'dim'); });
+      if (wasPressed) { status.textContent = 'Showing all routines.'; return; }
+      chip.setAttribute('aria-pressed', 'true');
+      var card = document.getElementById(chip.getAttribute('data-target'));
+      if (!card) return;
+      routines.forEach(function (r) { if (r !== card) r.classList.add('dim'); });
+      card.classList.add('highlight');
+      status.textContent = 'Recommended: ' + card.querySelector('.tag').textContent + '.';
+      card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+
+  /* ---- active section in the nav ---- */
+  var navLinks = document.querySelectorAll('.nav nav a');
+  if ('IntersectionObserver' in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var link = byId[en.target.id];
+        if (link) link.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+    /* ---- reveal on scroll ---- */
+    if (!reduceMotion) {
+      var reveal = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var el = en.target, sibs = el.parentElement.querySelectorAll(':scope > .reveal');
+          var i = Array.prototype.indexOf.call(sibs, el);
+          el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+          el.classList.add('in');
+          reveal.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+
+    /* ---- floating WhatsApp: show after hero, hide over footer ---- */
+    var fab = document.getElementById('floatWa');
+    var pastHero = false, atFooter = false;
+    function updateFab() {
+      var show = pastHero && !atFooter;
+      fab.classList.toggle('show', show);
+      fab.setAttribute('aria-hidden', show ? 'false' : 'true');
+      fab.tabIndex = show ? 0 : -1;
+    }
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; updateFab(); })
+      .observe(document.querySelector('.hero-ctas'));
+    new IntersectionObserver(function (e) { atFooter = e[0].isIntersecting; updateFab(); })
+      .observe(document.querySelector('footer'));
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
