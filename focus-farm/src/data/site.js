@@ -15,7 +15,7 @@ export const brand = {
     ['Sunday', 'Orders only, by WhatsApp'],
   ],
   founder: {
-    name: 'Olaitan Olagunjo',
+    name: 'Olaitan Olagunju',
     role: 'Founder & Farm Lead',
   },
 };
@@ -221,7 +221,7 @@ export const moments = [
 
 // Image accordion on the About page. Each panel is a team photo slot.
 export const team = [
-  { role: 'Founder & farm lead', who: 'Olaitan Olagunjo', d: 'Started the farm with fifty birds and still walks every pen herself. If a bird leaves Focus Farm, she stands behind it.', art: 'eggs', tone: 'yolk' },
+  { role: 'Founder & farm lead', who: 'Olaitan Olagunju', d: 'Started the farm with fifty birds and still walks every pen herself. If a bird leaves Focus Farm, she stands behind it.', art: 'eggs', tone: 'yolk' },
   { role: 'Poultry team', who: 'Broilers & layers', d: 'Feeds, waters and checks every bird every day, from day-old chicks to market weight and the morning egg pick.', art: 'broiler', tone: 'cream' },
   { role: 'Turkey yard', who: 'Turkey keepers', d: 'Looks after the flock in the yard all year, and gets the festive birds ready for the big season.', art: 'turkey', tone: 'clay' },
   { role: 'Pond team', who: 'Fish farm', d: 'Tests and refreshes the ponds, feeds the catfish and harvests them at the right size.', art: 'fish', tone: 'pond' },
