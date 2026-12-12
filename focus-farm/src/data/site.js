@@ -204,3 +204,26 @@ export const faqs = [
   { q: 'Do you supply restaurants and events?', a: 'Yes, we do weekly supply for kitchens and bulk orders for events. Tell us your volumes and dates and we will send a quote.' },
   { q: 'How do I reserve a festive turkey?', a: 'Send us your preferred size and date. A small deposit secures your bird, and we remind you before delivery.' },
 ];
+
+// Spiral gallery on the home page. Each card is a photo slot.
+export const moments = [
+  { t: 'First light feeding', time: '5:30am', art: 'broiler', tone: 'yolk' },
+  { t: 'The morning egg pick', time: '7:00am', art: 'eggs', tone: 'cream' },
+  { t: 'Pond water check', time: '8:15am', art: 'fish', tone: 'pond' },
+  { t: 'Turkeys out in the yard', time: '9:00am', art: 'turkey', tone: 'clay' },
+  { t: 'Grading and crating', time: '10:30am', art: 'eggs', tone: 'yolk' },
+  { t: 'Weighing day', time: '11:45am', art: 'broiler', tone: 'cream' },
+  { t: 'The processing room', time: '1:00pm', art: 'box', tone: 'forest' },
+  { t: 'Catfish harvest', time: '2:30pm', art: 'fish', tone: 'pond' },
+  { t: 'Packing the cool boxes', time: '3:30pm', art: 'box', tone: 'yolk' },
+  { t: 'Out for delivery', time: '4:30pm', art: 'box', tone: 'clay' },
+];
+
+// Image accordion on the About page. Each panel is a team photo slot.
+export const team = [
+  { role: 'Founder & farm lead', who: 'Olaitan Olagunjo', d: 'Started the farm with fifty birds and still walks every pen herself. If a bird leaves Focus Farm, she stands behind it.', art: 'eggs', tone: 'yolk' },
+  { role: 'Poultry team', who: 'Broilers & layers', d: 'Feeds, waters and checks every bird every day, from day-old chicks to market weight and the morning egg pick.', art: 'broiler', tone: 'cream' },
+  { role: 'Turkey yard', who: 'Turkey keepers', d: 'Looks after the flock in the yard all year, and gets the festive birds ready for the big season.', art: 'turkey', tone: 'clay' },
+  { role: 'Pond team', who: 'Fish farm', d: 'Tests and refreshes the ponds, feeds the catfish and harvests them at the right size.', art: 'fish', tone: 'pond' },
+  { role: 'Processing & delivery', who: 'From pen to door', d: 'Cleans, cuts, packs and chills every order, then brings it across Lagos in cool boxes.', art: 'box', tone: 'forest' },
+];

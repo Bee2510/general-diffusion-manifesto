@@ -5,7 +5,8 @@ import { Page } from '../components/Chrome';
 import { PageHero } from '../components/PageHero';
 import { Art } from '../components/Art';
 import { Button, Eyebrow, FocusFrame, FocusIn, FocusWords, SectionHead, ease } from '../components/ui';
-import { CtaBand } from '../components/sections';
+import { CtaBand, Viewfinder } from '../components/sections';
+import { Liquid } from '../components/effects';
 import { units, processing, faqs, waLink } from '../data/site';
 
 const sections = [...units.map((u) => ({ id: u.id, label: u.name })), { id: 'processing', label: 'Processing & delivery' }];
@@ -86,7 +87,8 @@ export default function Farm() {
   return (
     <Page>
       <PageHero eyebrow="The farm" title="Four units. One farm. All of it fresh."
-        intro="Broilers, eggs, turkey and catfish, plus a processing unit that turns any of them into ready-to-cook food at your door." />
+        intro="Broilers, eggs, turkey and catfish, plus a processing unit that turns any of them into ready-to-cook food at your door."
+        aside={<Viewfinder />} />
 
       <div className="container farm-layout">
         <nav className="unit-index" aria-label="Farm units">
@@ -108,10 +110,12 @@ export default function Farm() {
           {units.map((u, k) => (
             <section key={u.id} id={u.id} className={`unit ${k % 2 ? 'flip' : ''}`}>
               <FocusFrame className="unit-photo" tone={u.tone === 'cream' ? 'yolk' : u.tone}>
-                <div className="unit-photo-inner" data-tone={u.tone}>
-                  <Art name={u.art} title={u.name} />
-                  <span className="photo-note">{u.name} photo</span>
-                </div>
+                <Liquid idle={u.id === 'fish' ? 7 : 0} strength={u.id === 'fish' ? 40 : 30}>
+                  <div className="unit-photo-inner" data-tone={u.tone}>
+                    <Art name={u.art} title={u.name} />
+                    <span className="photo-note">{u.name} photo</span>
+                  </div>
+                </Liquid>
               </FocusFrame>
               <div className="unit-copy">
                 <Eyebrow tone={u.tone}>{u.tag}</Eyebrow>

@@ -5,6 +5,7 @@ import { PageHero } from '../components/PageHero';
 import { Art } from '../components/Art';
 import { Counter, FocusFrame, FocusIn, SectionHead } from '../components/ui';
 import { CtaBand } from '../components/sections';
+import { ImageAccordion, Liquid } from '../components/effects';
 import { brand, values, milestones } from '../data/site';
 
 // SAMPLE story: the founder can replace this copy later.
@@ -28,10 +29,12 @@ export default function About() {
         <div className="container story-grid">
           <div>
             <FocusFrame className="portrait" tone="yolk">
-              <div className="portrait-inner">
-                <Art name="eggs" />
-                <span className="photo-note">Founder photo</span>
-              </div>
+              <Liquid>
+                <div className="portrait-inner">
+                  <Art name="eggs" />
+                  <span className="photo-note">Founder photo</span>
+                </div>
+              </Liquid>
             </FocusFrame>
             <div className="portrait-cap"><strong>{brand.founder.name}</strong><span>{brand.founder.role}</span></div>
           </div>
@@ -69,6 +72,8 @@ export default function About() {
           </ol>
         </div>
       </section>
+
+      <ImageAccordion />
 
       <section className="section timeline-sec">
         <div className="container">

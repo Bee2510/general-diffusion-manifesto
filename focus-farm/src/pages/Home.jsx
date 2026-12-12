@@ -1,13 +1,17 @@
+import { useRef } from 'react';
 import { Scale, Snowflake, Truck } from 'lucide-react';
 import { Page } from '../components/Chrome';
 import { Button, Counter, Eyebrow, FocusIn, FocusWords, Marquee } from '../components/ui';
-import { Viewfinder, PenTags, WaySwitch, Journey, EggCrate, Festive, ChatProof, Audiences, CtaBand } from '../components/sections';
+import { PenTags, WaySwitch, Journey, EggCrate, Festive, ChatProof, Audiences, CtaBand } from '../components/sections';
+import { ExplodedStack, SpiralGallery } from '../components/effects';
 import { brand, pulse, areas } from '../data/site';
 
 export default function Home() {
+  const heroRef = useRef(null);
   return (
     <Page>
-      <section className="hero">
+      <section className="hero hero-x" ref={heroRef}>
+        <div className="hero-sticky">
         <div className="container hero-grid">
           <div className="hero-copy">
             <FocusIn><Eyebrow>Poultry & fish farm · {brand.location}</Eyebrow></FocusIn>
@@ -25,7 +29,8 @@ export default function Home() {
               <li><Truck size={18} aria-hidden="true" />Delivered across Lagos</li>
             </FocusIn>
           </div>
-          <FocusIn delay={0.2} y={40}><Viewfinder /></FocusIn>
+          <ExplodedStack sectionRef={heroRef} />
+        </div>
         </div>
       </section>
 
@@ -41,6 +46,7 @@ export default function Home() {
       </section>
 
       <PenTags />
+      <SpiralGallery />
       <WaySwitch />
       <Journey />
       <EggCrate />
