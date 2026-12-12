@@ -1,0 +1,4 @@
+
+# Local secrets (e.g. API keys for design skill image generation)
+.env
+.env.*
