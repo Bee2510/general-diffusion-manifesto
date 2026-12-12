@@ -50,7 +50,7 @@ export function ExplodedStack({ sectionRef }) {
   const stackRef = useRef(null);
   const { scrollYProgress: pSection } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
   const { scrollYProgress: pStack } = useScroll({ target: stackRef, offset: ['start 85%', 'center 35%'] });
-  const p = useSpring(desktop ? pSection : pStack, { stiffness: 90, damping: 24, mass: 0.5 });
+  const p = useSpring(desktop ? pSection : pStack, { stiffness: 170, damping: 34, mass: 0.25, restDelta: 0.0005 });
   const done = useMotionValue(1);
   const progress = reduce ? done : p;
   const [min, max] = desktop ? [34, 112] : [24, 74];
@@ -128,7 +128,7 @@ export function SpiralGallery() {
   const angle = 360 / n;
   const step = desktop ? 64 : 48;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: 0.6 });
+  const p = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.3, restDelta: 0.0005 });
   const f = useTransform(p, [0.04, 0.96], [0, n - 1], { clamp: true });
   const rotateY = useTransform(f, (v) => -v * angle);
   const y = useTransform(f, (v) => -v * step);

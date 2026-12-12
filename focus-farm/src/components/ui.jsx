@@ -16,7 +16,8 @@ export function SmoothScroll() {
   const reduce = useReducedMotion();
   useEffect(() => {
     if (reduce) return;
-    const lenis = new Lenis({ duration: 1.25, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    // lerp-based smoothing: responsive, no lag, no overshoot
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4 });
     lenisRef = lenis;
     let raf = requestAnimationFrame(function loop(t) { lenis.raf(t); raf = requestAnimationFrame(loop); });
     return () => { cancelAnimationFrame(raf); lenis.destroy(); lenisRef = null; };
@@ -29,10 +30,10 @@ export function FocusIn({ children, delay = 0, y = 28, as = 'div', className, ..
   const M = motion[as];
   return (
     <M className={className}
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 1, delay, ease }}
+      transition={{ duration: 1.1, delay, ease }}
       {...rest}>
       {children}
     </M>
@@ -185,7 +186,7 @@ export function Cursor() {
     <>
       <motion.div className="cursor-dot" style={{ x, y }} aria-hidden="true" />
       <motion.div className={`cursor-ring ${label ? 'has-label' : ''} ${hover && !label ? 'is-hover' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
-        <span>{label}</span>
+        <span className="ring-c"><span className="ring-l">{label}</span></span>
       </motion.div>
     </>
   );

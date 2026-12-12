@@ -21,10 +21,10 @@ export function Viewfinder() {
       <div className="viewfinder">
         <AnimatePresence initial={false}>
           <motion.img key={u.id} src={img(u.photo)} alt={u.name} className="vf-img"
-            initial={{ opacity: 0, scale: 1.15, filter: 'blur(16px)' }}
-            animate={{ opacity: 1, scale: 1.02, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, filter: 'blur(10px)' }}
-            transition={{ duration: 1.2, ease }} />
+            initial={{ opacity: 0, scale: 1.12 }}
+            animate={{ opacity: 1, scale: 1.02 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease }} />
         </AnimatePresence>
         <div className="vf-hud" aria-hidden="true">
           <span className="vf-rec"><i />REC</span>
@@ -98,7 +98,7 @@ export function ProductReel() {
     return () => window.removeEventListener('resize', measure);
   }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const x = useTransform(useSpring(scrollYProgress, { stiffness: 90, damping: 26 }), [0, 1], [0, -dist]);
+  const x = useTransform(useSpring(scrollYProgress, { stiffness: 170, damping: 34, mass: 0.25, restDelta: 0.0005 }), [0, 1], [0, -dist]);
   const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const zero = useMotionValue(0);
 

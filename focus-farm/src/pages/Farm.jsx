@@ -105,7 +105,7 @@ export default function Farm() {
         <div className="units">
           {units.map((u, k) => (
             <section key={u.id} id={u.id} className={`unit ${k % 2 ? 'flip' : ''}`}>
-              <Liquid idle={u.id === 'fish' ? 6 : 0} strength={u.id === 'fish' ? 40 : 28} className="unit-photo">
+              <Liquid strength={u.id === 'fish' ? 40 : 28} className="unit-photo">
                 <Photo src={u.photo} alt={`${u.name} at Focus Farm`} parallax={8} />
               </Liquid>
               <div className="unit-copy">
