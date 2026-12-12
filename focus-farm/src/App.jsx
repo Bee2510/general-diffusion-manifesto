@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'motion/react';
-import { Nav, Footer } from './components/Chrome';
+import { Nav, Footer, Preloader, Curtain } from './components/Chrome';
+import { Cursor, SmoothScroll, scrollToEl, scrollToY } from './components/ui';
 import Home from './pages/Home';
 import About from './pages/About';
 import Farm from './pages/Farm';
@@ -10,11 +11,11 @@ import Order from './pages/Order';
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    scrollToY(0);
     if (hash) {
-      const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 350);
+      const t = setTimeout(() => { const el = document.getElementById(hash.slice(1)); if (el) scrollToEl(el); }, 700);
       return () => clearTimeout(t);
     }
-    window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
 }
@@ -42,10 +43,14 @@ export default function App() {
           const m = document.getElementById('main');
           if (m) { m.setAttribute('tabindex', '-1'); m.focus(); }
         }}>Skip to content</button>
+        <SmoothScroll />
         <ScrollManager />
+        <Preloader />
+        <Curtain />
         <Nav />
         <AnimatedRoutes />
         <Footer />
+        <Cursor />
       </HashRouter>
     </MotionConfig>
   );

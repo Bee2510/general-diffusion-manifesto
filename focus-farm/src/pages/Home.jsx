@@ -1,62 +1,69 @@
-import { useRef } from 'react';
-import { Scale, Snowflake, Truck } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { Page } from '../components/Chrome';
-import { Button, Counter, Eyebrow, FocusIn, FocusWords, Marquee } from '../components/ui';
-import { PenTags, WaySwitch, Journey, EggCrate, Festive, ChatProof, Audiences, CtaBand } from '../components/sections';
-import { ExplodedStack, SpiralGallery } from '../components/effects';
-import { brand, pulse, areas } from '../data/site';
+import { Button, Eyebrow, FocusIn, FocusWords, Marquee, Photo, ScrollWords, img, introDelay } from '../components/ui';
+import { ExplodedStack, SpiralGallery, UnitsAccordion } from '../components/effects';
+import { WaySwitch, ProductReel, EggCrate, Festive, Audiences, Recognition, CtaBand } from '../components/sections';
+import { brand, statement, products } from '../data/site';
 
 export default function Home() {
   const heroRef = useRef(null);
+  const [d] = useState(introDelay);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end end'] });
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.25]);
+  const copyY = useTransform(scrollYProgress, [0, 0.8], ['0%', '-18%']);
+  const copyFade = useTransform(scrollYProgress, [0.55, 0.9], [1, 0.15]);
+
   return (
     <Page>
-      <section className="hero hero-x" ref={heroRef}>
+      <section className="hero-x" ref={heroRef}>
         <div className="hero-sticky">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <FocusIn><Eyebrow>Poultry & fish farm · {brand.location}</Eyebrow></FocusIn>
-            <FocusWords as="h1" text="Farming, in focus." className="h1" delay={0.1} />
-            <FocusIn as="p" className="lead hero-lead" delay={0.35}>
-              Broilers, fresh eggs, turkey and catfish, raised with care in {brand.location}. Buy them live from the farm, or let us clean, pack and deliver them to your door.
-            </FocusIn>
-            <FocusIn className="hero-actions" delay={0.5}>
-              <Button to="/order">Start an order</Button>
-              <Button to="/farm" variant="ghost">Tour the farm</Button>
-            </FocusIn>
-            <FocusIn as="ul" className="hero-trust" delay={0.65}>
-              <li><Scale size={18} aria-hidden="true" />Weighed before it leaves</li>
-              <li><Snowflake size={18} aria-hidden="true" />Processed the same day</li>
-              <li><Truck size={18} aria-hidden="true" />Delivered across Lagos</li>
-            </FocusIn>
+          <motion.div className="hero-bg" style={{ scale: bgScale }} aria-hidden="true">
+            <img src={img('founder.jpg')} alt="" />
+          </motion.div>
+          <div className="container hero-grid">
+            <motion.div className="hero-copy" style={{ y: copyY, opacity: copyFade }}>
+              <FocusIn delay={d}><Eyebrow>Poultry · Fish · Crops · Processing — {brand.location}</Eyebrow></FocusIn>
+              <FocusWords as="h1" text="Farming, in focus." className="h1" delay={d + 0.1} immediate />
+              <FocusIn as="p" className="lead hero-lead" delay={d + 0.5}>
+                Fresh eggs, broilers, fish and crops from our farm in {brand.location}, sold live, or processed, packed and delivered to your door.
+              </FocusIn>
+              <FocusIn className="hero-actions" delay={d + 0.7}>
+                <Button to="/order" variant="accent">Start an order</Button>
+                <Button to="/farm" variant="ghost">Tour the farm</Button>
+              </FocusIn>
+            </motion.div>
+            <ExplodedStack sectionRef={heroRef} />
           </div>
-          <ExplodedStack sectionRef={heroRef} />
-        </div>
-        </div>
-      </section>
-
-      <section className="pulse" aria-label="The farm today">
-        <div className="container pulse-inner">
-          <span className="pulse-live"><i aria-hidden="true" />Farm pulse</span>
-          <ul className="pulse-list">
-            {pulse.map((p) => (
-              <li key={p.label}><strong><Counter value={p.value} /></strong><span>{p.label}</span></li>
-            ))}
-          </ul>
+          <div className="letterbox top" aria-hidden="true" /><div className="letterbox bottom" aria-hidden="true" />
         </div>
       </section>
 
-      <PenTags />
+      <section className="section statement">
+        <div className="container">
+          <FocusIn><Eyebrow>Who we are</Eyebrow></FocusIn>
+          <ScrollWords text={statement} />
+        </div>
+      </section>
+
+      <section className="band" aria-label="The layer house">
+        <Photo src="layers.jpg" alt="Rows of laying hens in the Focus Farm layer house" className="band-photo" parallax={12} cursor="" />
+        <div className="band-caption container">
+          <FocusWords text="Raised with care, every single day." className="h2" />
+        </div>
+      </section>
+
+      <UnitsAccordion />
       <SpiralGallery />
       <WaySwitch />
-      <Journey />
+      <ProductReel />
       <EggCrate />
       <Festive />
-      <ChatProof />
       <Audiences />
+      <Recognition />
 
-      <section className="areas" aria-label="Delivery areas">
-        <p className="areas-title">We deliver to</p>
-        <Marquee items={areas} speed={45} />
+      <section className="marquee-sec" aria-label="What we sell">
+        <Marquee items={products.map((p) => p.name)} speed={55} />
       </section>
 
       <CtaBand />

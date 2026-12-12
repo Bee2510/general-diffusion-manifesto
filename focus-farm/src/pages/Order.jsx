@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Phone, Mail, Clock, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, CheckCircle2, AtSign } from 'lucide-react';
 import { Page } from '../components/Chrome';
 import { PageHero } from '../components/PageHero';
 import { Button, FocusIn, ease } from '../components/ui';
-import { brand, units, waLink } from '../data/site';
+import { brand, waLink } from '../data/site';
 
-const products = [...units.map((u) => u.short), 'Spent layers'];
+const products = ['Eggs', 'Live broilers', 'Dressed chicken', 'Turkey', 'Fresh fish', 'Smoked fish', 'Seafood', 'Cucumbers', 'Peppers', 'Coconut oil'];
 
 export default function Order() {
   const [f, setF] = useState({ name: '', phone: '', items: [], how: 'processed', area: '', date: '', notes: '' });
@@ -117,8 +117,8 @@ export default function Order() {
 
                   <div className="field">
                     <label htmlFor="f-notes">Anything else? <span className="opt">(optional)</span></label>
-                    <textarea id="f-notes" rows={4} placeholder="Quantities, sizes, how you want it cut…" value={f.notes} onChange={set('notes')} />
-                    <p className="helper">For example: 4 broilers cut into parts, 2 crates of large eggs.</p>
+                    <textarea id="f-notes" rows={4} placeholder="Quantities, sizes, how you want it prepared…" value={f.notes} onChange={set('notes')} />
+                    <p className="helper">For example: 4 dressed chickens cut into parts, 2 crates of large eggs.</p>
                   </div>
 
                   <Button type="submit">Continue on WhatsApp</Button>
@@ -142,8 +142,9 @@ export default function Order() {
               <h2 className="h3">Visit the farm</h2>
               <ul className="contact-list">
                 <li><MapPin size={18} aria-hidden="true" />{brand.address}</li>
-                <li><Phone size={18} aria-hidden="true" /><a href={`tel:+${brand.whatsapp}`}>{brand.phoneDisplay}</a></li>
+                {brand.phones.map((p) => <li key={p.tel}><Phone size={18} aria-hidden="true" /><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
                 <li><Mail size={18} aria-hidden="true" /><a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+                <li><AtSign size={18} aria-hidden="true" /><a href={brand.instagram.url} target="_blank" rel="noreferrer">{brand.instagram.handle}</a></li>
               </ul>
             </FocusIn>
             <FocusIn className="hours-card" delay={0.2}>

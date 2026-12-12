@@ -1,84 +1,48 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion } from 'motion/react';
-import { Check, Minus, Plus, ArrowRight, MessageCircle, CheckCheck } from 'lucide-react';
-import { units, ways, journey, eggSizes, chats, audiences, waLink, brand } from '../data/site';
-import { Art } from './Art';
-import { Button, Eyebrow, FocusIn, FocusWords, SectionHead, ease } from './ui';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useReducedMotion, useMotionValue } from 'motion/react';
+import { Check, Minus, Plus, ArrowUpRight } from 'lucide-react';
+import { units, ways, products, eggSizes, audiences, recognition, waLink, brand } from '../data/site';
+import { Button, Eyebrow, FocusIn, FocusWords, Photo, SectionHead, ease, easeCine, img } from './ui';
+import { useMedia } from './effects';
 
-/* ---------- Hero viewfinder ---------- */
+/* ---------- Camera viewfinder cycling through real farm photos ---------- */
 export function Viewfinder() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => {
     if (paused || reduce) return;
-    const t = setInterval(() => setI((v) => (v + 1) % units.length), 3600);
+    const t = setInterval(() => setI((v) => (v + 1) % units.length), 4000);
     return () => clearInterval(t);
   }, [paused, reduce]);
   const u = units[i];
-  const time = ['06:12', '07:05', '09:40', '11:18'][i];
-
   return (
     <div className="viewfinder-wrap" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="viewfinder" data-tone={u.tone}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={u.id} className="vf-art"
-            initial={{ opacity: 0, scale: 1.12, filter: 'blur(18px)' }}
-            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, scale: 0.96, filter: 'blur(12px)' }}
-            transition={{ duration: 0.9, ease }}>
-            <Art name={u.art} title={u.name} />
-          </motion.div>
+      <div className="viewfinder">
+        <AnimatePresence initial={false}>
+          <motion.img key={u.id} src={img(u.photo)} alt={u.name} className="vf-img"
+            initial={{ opacity: 0, scale: 1.15, filter: 'blur(16px)' }}
+            animate={{ opacity: 1, scale: 1.02, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, filter: 'blur(10px)' }}
+            transition={{ duration: 1.2, ease }} />
         </AnimatePresence>
         <div className="vf-hud" aria-hidden="true">
-          <span className="vf-rec"><i />AF · LOCKED</span>
-          <span>{time}</span>
-          <motion.span key={`fp-${u.id}`} className="vf-focus" initial={{ scale: 1.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.5, delay: 0.35, ease }} />
-          <span className="vf-label">{u.tag} · {u.hud}</span>
-          <div className="vf-scale">{Array.from({ length: 21 }).map((_, k) => <b key={k} />)}
-            <motion.em animate={{ left: `${15 + i * 22}%` }} transition={{ duration: 0.8, ease }} />
-          </div>
+          <span className="vf-rec"><i />REC</span>
+          <span className="vf-tc">FOCUS · AF-C</span>
+          <motion.span key={`fp-${u.id}`} className="vf-focus" initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.6, delay: 0.4, ease }} />
+          <span className="vf-label">Unit {u.tag} · {u.hud}</span>
         </div>
         {['tl', 'tr', 'br', 'bl'].map((c) => <span key={c} className={`corner ${c}`} aria-hidden="true" />)}
       </div>
       <div className="vf-tabs" role="group" aria-label="Choose a farm unit">
         {units.map((x, k) => (
           <button key={x.id} type="button" className="vf-tab" aria-pressed={k === i} onClick={() => setI(k)}>
-            {k === i ? <motion.span layoutId="vf-tab" className="vf-tab-bg" transition={{ duration: 0.35, ease }} /> : null}
-            <span>{x.short}</span>
+            {k === i ? <motion.span layoutId="vf-tab" className="vf-tab-bg" transition={{ duration: 0.4, ease }} /> : null}
+            <span>{x.name.split(' ')[0]}</span>
           </button>
         ))}
       </div>
     </div>
-  );
-}
-
-/* ---------- Ear-tag unit cards ---------- */
-export function PenTags() {
-  return (
-    <section className="section">
-      <div className="container">
-        <SectionHead eyebrow="Four units, one standard" title="Everything we raise, raised properly."
-          intro="Each part of the farm has its own team, its own routine and the same rule: clean water, good feed, and nothing leaves until it is ready." />
-        <div className="tags">
-          {units.map((u, k) => (
-            <FocusIn key={u.id} delay={k * 0.08}>
-              <Link to={`/farm#${u.id}`} className="tag" data-tone={u.tone}>
-                <motion.div className="tag-body" whileHover={{ rotate: k % 2 ? 2.5 : -2.5, y: -6 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
-                  <span className="tag-hole" aria-hidden="true" />
-                  <span className="tag-no">{u.tag}</span>
-                  <Art name={u.art} className="tag-art" />
-                  <h3 className="tag-name">{u.name}</h3>
-                  <p className="tag-line">{u.line}</p>
-                  <span className="tag-more">See the unit <ArrowRight size={16} aria-hidden="true" /></span>
-                </motion.div>
-              </Link>
-            </FocusIn>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -87,102 +51,102 @@ export function WaySwitch() {
   const [mode, setMode] = useState('processed');
   const w = ways[mode];
   return (
-    <section className="section way" data-mode={mode}>
+    <section className="section way">
       <div className="container way-grid">
         <div>
-          <Eyebrow tone="yolk">Your bird, your way</Eyebrow>
+          <Eyebrow>Your bird, your way</Eyebrow>
           <div className="switch" role="radiogroup" aria-label="How do you want it?">
             {Object.entries(ways).map(([k, v]) => (
               <button key={k} type="button" role="radio" aria-checked={mode === k} className="switch-opt" onClick={() => setMode(k)}>
-                {mode === k ? <motion.span layoutId="switch-thumb" className="switch-thumb" transition={{ type: 'spring', stiffness: 400, damping: 32 }} /> : null}
+                {mode === k ? <motion.span layoutId="switch-thumb" className="switch-thumb" transition={{ type: 'spring', stiffness: 380, damping: 34 }} /> : null}
                 <span>{v.label}</span>
               </button>
             ))}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={mode} initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }} transition={{ duration: 0.45, ease }}>
-              <h2 className="h2 on-dark">{w.title}</h2>
-              <p className="lead on-dark-muted">{w.body}</p>
-              <ul className="checks">
-                {w.points.map((p) => <li key={p}><Check size={18} aria-hidden="true" />{p}</li>)}
-              </ul>
-              <Button href={waLink(`Hello Focus Farm, I would like to ${mode === 'live' ? 'book a farm pickup' : 'order ready-to-cook chicken/fish'}.`)} variant="yolk">{w.cta}</Button>
+            <motion.div key={mode} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, ease }}>
+              <h2 className="h2">{w.title}</h2>
+              <p className="lead">{w.body}</p>
+              <ul className="checks">{w.points.map((p) => <li key={p}><Check size={16} aria-hidden="true" />{p}</li>)}</ul>
+              <Button href={waLink(`Hello Focus Farm, I would like to ${mode === 'live' ? 'book a farm pickup' : 'order ready-to-cook chicken or fish'}.`)} variant="accent">{w.cta}</Button>
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="way-visual" aria-hidden="true">
-          <AnimatePresence mode="wait">
-            <motion.div key={mode} className="way-art"
-              initial={{ opacity: 0, rotate: -8, scale: 0.9, filter: 'blur(14px)' }}
-              animate={{ opacity: 1, rotate: 0, scale: 1, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, rotate: 8, scale: 0.9, filter: 'blur(14px)' }}
-              transition={{ duration: 0.6, ease }}>
-              <Art name={mode === 'live' ? 'broiler' : 'box'} />
-              <span className="way-stamp">{mode === 'live' ? 'From the pen' : 'Packed & chilled'}</span>
-            </motion.div>
+        <div className="way-visual">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.img key={mode} src={img(w.photo)} alt={mode === 'live' ? 'Live broilers in the broiler house' : 'Focus Farm premium farm-fresh chicken, packed'}
+              initial={{ clipPath: 'inset(0 0 0 100%)', scale: 1.2 }} animate={{ clipPath: 'inset(0 0 0 0%)', scale: 1 }} exit={{ opacity: 0.4 }}
+              transition={{ duration: 1.1, ease: easeCine }} />
           </AnimatePresence>
+          <span className="way-stamp">{mode === 'live' ? 'From the house' : 'Packed & sealed'}</span>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------- Scroll-drawn farm-to-door journey ---------- */
-export function Journey() {
+/* ---------- Pinned horizontal product reel ---------- */
+export function ProductReel() {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
-  const draw = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
-  const truckY = useTransform(draw, [0, 1], ['0%', '100%']);
+  const track = useRef(null);
+  const desktop = useMedia('(min-width: 901px)');
+  const [dist, setDist] = useState(0);
+  useEffect(() => {
+    const measure = () => track.current && setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 80));
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const x = useTransform(useSpring(scrollYProgress, { stiffness: 90, damping: 26 }), [0, 1], [0, -dist]);
+  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const zero = useMotionValue(0);
+
   return (
-    <section className="section">
-      <div className="container">
-        <SectionHead eyebrow="Farm to door" title="Five stops between our pens and your plate." align="center"
-          intro="No middlemen and no cold chain gaps. The same people who raise your food are the ones who bring it to you." />
-        <div className="journey" ref={ref}>
-          <svg className="journey-line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 0 C 40 100, 0 200, 20 300 S 40 500, 20 600 S 0 800, 20 1000" className="jl-bg" />
-            <motion.path d="M20 0 C 40 100, 0 200, 20 300 S 40 500, 20 600 S 0 800, 20 1000" className="jl-fg" style={{ pathLength: draw }} />
-          </svg>
-          <motion.span className="journey-dot" style={{ top: truckY }} aria-hidden="true" />
-          <ol className="journey-stops">
-            {journey.map((s, k) => (
-              <li key={s.k} className={`stop ${k % 2 ? 'right' : 'left'}`}>
-                <FocusIn className="stop-card">
-                  <span className="stop-k">{String(k + 1).padStart(2, '0')} · {s.k}</span>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </FocusIn>
-              </li>
-            ))}
-          </ol>
+    <section ref={ref} className="reel-sec" style={{ height: desktop ? `calc(100vh + ${dist}px)` : 'auto' }} aria-label="Our products">
+      <div className="reel-sticky">
+        <div className="container reel-head">
+          <SectionHead eyebrow="From the farm" title="Fresh, smoked, pressed and packed." />
+          <div className="reel-bar" aria-hidden="true"><motion.span style={{ scaleX: desktop ? bar : zero }} /></div>
         </div>
+        <motion.ul ref={track} className="reel" style={{ x: desktop ? x : zero }}>
+          {products.map((p, k) => (
+            <li key={p.name} className="reel-card">
+              <a href={waLink(`Hello Focus Farm, I would like to order: ${p.name}.`)} target="_blank" rel="noreferrer" data-cursor="Order">
+                <div className="reel-img"><img src={img(p.photo)} alt="" loading="lazy" draggable="false" /></div>
+                <div className="reel-meta">
+                  <span className="reel-k">{String(k + 1).padStart(2, '0')}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.note}</p>
+                  <span className="reel-cta">Order on WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </motion.ul>
       </div>
     </section>
   );
 }
 
 /* ---------- Egg crate builder ---------- */
-const naira = (n) => `₦${n.toLocaleString('en-NG')}`;
-
 export function EggCrate() {
   const [size, setSize] = useState('large');
   const [crates, setCrates] = useState(2);
   const s = eggSizes.find((e) => e.id === size);
-  const total = s.price * crates;
-  const msg = `Hello Focus Farm, I would like ${crates} crate${crates > 1 ? 's' : ''} of ${s.label.toLowerCase()} eggs (${crates * 30} eggs).`;
+  const msg = `Hello Focus Farm, I would like ${crates} crate${crates > 1 ? 's' : ''} of ${s.label.toLowerCase()} eggs (${crates * 30} eggs). Please send today's price.`;
   return (
     <section className="section crate-sec">
       <div className="container crate-grid">
         <div>
-          <SectionHead eyebrow="Build your crate" tone="yolk" title="Fresh eggs, picked this morning."
-            intro="Choose a size and how many crates. We will confirm on WhatsApp and deliver, or have them ready for pickup." />
+          <SectionHead eyebrow="Build your crate" title="Fresh eggs, collected every day."
+            intro="Choose a size and how many crates. We will reply on WhatsApp with today's price and a delivery or pickup time." />
           <fieldset className="field-group">
             <legend className="label">Egg size</legend>
             <div className="chips">
               {eggSizes.map((e) => (
                 <label key={e.id} className={`chip ${size === e.id ? 'is-on' : ''}`}>
-                  <input type="radio" name="egg-size" value={e.id} checked={size === e.id} onChange={() => setSize(e.id)} />
-                  {e.label}
+                  <input type="radio" name="egg-size" value={e.id} checked={size === e.id} onChange={() => setSize(e.id)} />{e.label}
                 </label>
               ))}
             </div>
@@ -192,44 +156,39 @@ export function EggCrate() {
             <div className="stepper" role="group" aria-labelledby="crate-label">
               <button type="button" aria-label="Remove a crate" onClick={() => setCrates((c) => Math.max(1, c - 1))} disabled={crates <= 1}><Minus size={18} /></button>
               <output aria-live="polite">{crates}</output>
-              <button type="button" aria-label="Add a crate" onClick={() => setCrates((c) => Math.min(20, c + 1))} disabled={crates >= 20}><Plus size={18} /></button>
+              <button type="button" aria-label="Add a crate" onClick={() => setCrates((c) => Math.min(50, c + 1))} disabled={crates >= 50}><Plus size={18} /></button>
             </div>
           </div>
           <div className="crate-total">
             <div>
-              <span className="label">Estimated total</span>
-              <motion.strong key={total} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{naira(total)}</motion.strong>
-              <span className="fine">{crates * 30} eggs · sample prices, confirmed on order</span>
+              <span className="label">Your order</span>
+              <motion.strong key={crates} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{crates * 30} eggs</motion.strong>
+              <span className="fine">{crates} crate{crates > 1 ? 's' : ''} · {s.label.toLowerCase()} · price confirmed on WhatsApp</span>
             </div>
-            <Button href={waLink(msg)} variant="primary">Send my order</Button>
+            <Button href={waLink(msg)} variant="accent">Send my order</Button>
           </div>
         </div>
         <div className="tray-wrap" aria-hidden="true">
           <div className="tray">
             {Array.from({ length: 30 }).map((_, k) => (
               <span className="cell" key={k}>
-                <motion.i key={`${size}-${k}`} className={`egg egg-${size}`}
-                  initial={{ scale: 0, y: -20 }} animate={{ scale: 1, y: 0 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 18, delay: (k % 6) * 0.03 + Math.floor(k / 6) * 0.05 }} />
+                <motion.i key={`${size}-${k}`} className={`egg egg-${size}`} initial={{ scale: 0, y: -24 }} animate={{ scale: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 480, damping: 20, delay: (k % 6) * 0.03 + Math.floor(k / 6) * 0.05 }} />
               </span>
             ))}
           </div>
-          <AnimatePresence>
-            <motion.span key={crates} className="tray-badge" initial={{ scale: 0.6, rotate: -12, opacity: 0 }} animate={{ scale: 1, rotate: -6, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>
-              × {crates}
-            </motion.span>
-          </AnimatePresence>
+          <motion.span key={crates} className="tray-badge" initial={{ scale: 0.6, rotate: -12, opacity: 0 }} animate={{ scale: 1, rotate: -6, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>× {crates}</motion.span>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------- Festive pre-order countdown ---------- */
-function nextDeadline() {
+/* ---------- Christmas countdown ---------- */
+function nextChristmas() {
   const now = new Date();
-  let d = new Date(now.getFullYear(), 11, 20, 23, 59, 59); // pre-orders close 20 Dec
-  if (d < now) d = new Date(now.getFullYear() + 1, 11, 20, 23, 59, 59);
+  let d = new Date(now.getFullYear(), 11, 25);
+  if (now > new Date(now.getFullYear(), 11, 25, 23, 59, 59)) d = new Date(now.getFullYear() + 1, 11, 25);
   return d;
 }
 function Digit({ value, label }) {
@@ -238,7 +197,7 @@ function Digit({ value, label }) {
     <div className="cd-unit">
       <div className="cd-num">
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span key={v} initial={{ y: '-60%', opacity: 0, filter: 'blur(6px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }} exit={{ y: '60%', opacity: 0 }} transition={{ duration: 0.4, ease }}>{v}</motion.span>
+          <motion.span key={v} initial={{ y: '-70%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '70%', opacity: 0 }} transition={{ duration: 0.5, ease: easeCine }}>{v}</motion.span>
         </AnimatePresence>
       </div>
       <span className="cd-label">{label}</span>
@@ -246,82 +205,80 @@ function Digit({ value, label }) {
   );
 }
 export function Festive() {
-  const deadline = useMemo(nextDeadline, []);
+  const target = useMemo(nextChristmas, []);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const diff = Math.max(0, deadline - now);
+  const diff = Math.max(0, target - now);
   const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
   return (
-    <section className="section festive">
-      <div className="container festive-grid">
-        <FocusIn className="festive-art"><Art name="turkey" /></FocusIn>
-        <div>
-          <Eyebrow tone="clay">Festive pre-orders</Eyebrow>
-          <FocusWords text="The Christmas turkey list is open." className="h2" />
-          <FocusIn as="p" className="lead" delay={0.1}>Turkeys sell out every December. Reserve yours now with a small deposit: pick your size and day, and we will have it dressed and at your door in time for the feast.</FocusIn>
-          <div className="countdown" role="timer" aria-label={`Pre-orders close in ${d} days, ${h} hours`}>
-            <Digit value={d} label="days" /><Digit value={h} label="hours" /><Digit value={m} label="mins" /><Digit value={s} label="secs" />
-          </div>
-          <Button href={waLink('Hello Focus Farm, I would like to reserve a festive turkey.')} variant="clay">Reserve my turkey</Button>
+    <section className="festive">
+      <Photo src="chicken-pack.jpg" alt="Focus Farm premium farm-fresh chicken, packed and labelled" className="festive-bg" parallax={8} reveal={false} cursor="" />
+      <div className="container festive-inner">
+        <Eyebrow>Festive orders</Eyebrow>
+        <FocusWords text="Christmas is coming. Book your chicken early." className="h2" />
+        <FocusIn as="p" className="lead" delay={0.15}>Festive chicken, turkey and fish go fast every December. Send us your order and date now, and we will have it ready, dressed and packed, in time for the feast.</FocusIn>
+        <div className="countdown" role="timer" aria-label={`${d} days, ${h} hours to Christmas`}>
+          <Digit value={d} label="days" /><Digit value={h} label="hours" /><Digit value={m} label="mins" /><Digit value={s} label="secs" />
         </div>
+        <Button href={waLink('Hello Focus Farm, I would like to book a Christmas order.')} variant="accent">Book my Christmas order</Button>
       </div>
     </section>
   );
 }
 
-/* ---------- WhatsApp-style testimonials ---------- */
-export function ChatProof() {
-  return (
-    <section className="section chat-sec">
-      <div className="container chat-grid">
-        <SectionHead eyebrow="Straight from our WhatsApp" title="Our customers say it better than we can."
-          intro="Most of our orders start and end on WhatsApp. These are the kind of messages that keep us going." />
-        <div className="phone">
-          <div className="phone-top">
-            <span className="phone-avatar" aria-hidden="true">FF</span>
-            <div><strong>{brand.name}</strong><span>online</span></div>
-            <MessageCircle size={20} aria-hidden="true" />
-          </div>
-          <motion.ul className="chat" initial="hide" whileInView="show" viewport={{ once: true, margin: '-15%' }} transition={{ staggerChildren: 0.55 }}>
-            {chats.map((c, k) => (
-              <motion.li key={k} className={`bubble ${c.from}`}
-                variants={{ hide: { opacity: 0, y: 16, scale: 0.92 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 300, damping: 22 } } }}>
-                {c.name ? <span className="bubble-name">{c.name}</span> : null}
-                {c.text}
-                {c.from === 'us' ? <CheckCheck size={14} className="ticks" aria-label="Read" /> : null}
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Who we supply ---------- */
+/* ---------- Who we supply: list with a cursor-following photo ---------- */
 export function Audiences() {
-  const [open, setOpen] = useState(0);
+  const [hover, setHover] = useState(-1);
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 200, damping: 26 }), sy = useSpring(y, { stiffness: 200, damping: 26 });
+  const listRef = useRef(null);
+  const move = (e) => {
+    const r = listRef.current.getBoundingClientRect();
+    x.set(e.clientX - r.left); y.set(e.clientY - r.top);
+  };
   return (
     <section className="section">
       <div className="container">
         <SectionHead eyebrow="Who we feed" title="From one crate to a whole wedding." />
-        <div className="aud">
+        <div className="aud" ref={listRef} onPointerMove={move} onPointerLeave={() => setHover(-1)}>
           {audiences.map((a, k) => (
-            <motion.div key={a.t} className={`aud-item ${open === k ? 'is-open' : ''}`} onMouseEnter={() => setOpen(k)}
-              layout transition={{ duration: 0.5, ease }}>
-              <h3>
-                <button type="button" className="aud-btn" onClick={() => setOpen(k)} aria-expanded={open === k} aria-controls={`aud-${k}`}>
-                  <span className="aud-k">0{k + 1}</span>
-                  <motion.span layout="position" className="aud-t">{a.t}</motion.span>
-                </button>
-              </h3>
-              <AnimatePresence>
-                {open === k ? (
-                  <motion.p id={`aud-${k}`} initial={{ opacity: 0, filter: 'blur(6px)' }} animate={{ opacity: 1, filter: 'blur(0px)', transition: { delay: 0.15 } }} exit={{ opacity: 0 }}>{a.d}</motion.p>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
+            <FocusIn key={a.t} delay={k * 0.06} className="aud-row" onPointerEnter={() => setHover(k)}>
+              <span className="aud-k">0{k + 1}</span>
+              <h3 className="aud-t">{a.t}</h3>
+              <p className="aud-d">{a.d}</p>
+            </FocusIn>
           ))}
+          <motion.div className="aud-float" style={{ x: sx, y: sy }} aria-hidden="true"
+            animate={{ opacity: hover >= 0 ? 1 : 0, scale: hover >= 0 ? 1 : 0.7 }} transition={{ duration: 0.35, ease }}>
+            {audiences.map((a, k) => (
+              <motion.img key={a.photo + k} src={img(a.photo)} alt="" animate={{ opacity: hover === k ? 1 : 0 }} transition={{ duration: 0.3 }} />
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Recognition ---------- */
+export function Recognition() {
+  const [award, feature] = recognition;
+  return (
+    <section className="section recog">
+      <div className="container recog-grid">
+        <Photo src={award.photo} alt={`${brand.founder.name} receiving a Merit Award`} className="recog-photo" parallax={6}>
+          <figcaption>{brand.founder.name} receiving a Merit Award</figcaption>
+        </Photo>
+        <div>
+          <SectionHead eyebrow="Recognition" title="Honoured for farming that feeds Lagos." />
+          <ul className="recog-list">
+            {[award, feature].map((r, k) => (
+              <FocusIn as="li" key={r.t} delay={k * 0.1}>
+                <h3>{r.t}</h3>
+                <p>{r.d}</p>
+              </FocusIn>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -329,15 +286,16 @@ export function Audiences() {
 }
 
 /* ---------- Closing call to action ---------- */
-export function CtaBand({ title = 'Your next order is one message away.', body = 'Tell us what you need on WhatsApp. We will confirm the price, the weight and the delivery day, usually within the hour.' }) {
+export function CtaBand({ title = 'Your next order is one message away.', body = 'Tell us what you need on WhatsApp. We will confirm the price, the weight and the delivery day.' }) {
   return (
     <section className="cta-band">
+      <Photo src="crop-team.jpg" alt="" className="cta-bg" parallax={10} reveal={false} cursor="" />
       <div className="container cta-inner">
-        <FocusWords text={title} className="h2 on-dark" />
-        <FocusIn as="p" className="lead on-dark-muted" delay={0.1}>{body}</FocusIn>
-        <FocusIn className="cta-actions" delay={0.2}>
-          <Button href={waLink('Hello Focus Farm, I would like to place an order.')} variant="yolk">Order on WhatsApp</Button>
-          <Button to="/farm" variant="ghost-dark">Explore the farm</Button>
+        <FocusWords text={title} className="h2 cta-h" />
+        <FocusIn as="p" className="lead" delay={0.15}>{body}</FocusIn>
+        <FocusIn className="cta-actions" delay={0.25}>
+          <Button href={waLink('Hello Focus Farm, I would like to place an order.')} variant="accent">Order on WhatsApp</Button>
+          <Button href={`tel:${brand.phones[0].tel}`} variant="ghost" icon={false}>Call {brand.phones[0].display}</Button>
         </FocusIn>
       </div>
     </section>
