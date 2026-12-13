@@ -316,6 +316,40 @@ html:not(.js) .statement .w{opacity:1}
 html:not(.js) .card3d{height:auto}
 html:not(.js) .face{position:relative;transform:none}
 html:not(.js) .turn{display:none}
+.gprice{font:500 20px var(--serif);color:var(--gold-lt);margin-top:12px}
+.gprice small{font:600 12px var(--sans);color:var(--on-forest);margin-left:6px}
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:clamp(70px,8vw,110px) 0 22px;padding-top:clamp(40px,5vw,60px);border-top:1px solid var(--line)}
+.shelf-title{font-size:clamp(32px,3.6vw,52px);line-height:1.05;margin-top:14px;font-variation-settings:"opsz" 144}
+.psearch input{width:min(360px,80vw);min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:12px 20px;font:500 16px var(--sans);color:var(--ink)}
+.psearch input:focus{outline:3px solid var(--terra);outline-offset:2px;border-color:transparent}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:4px 2px 14px;margin-bottom:12px}
+.fchip{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--forest);font:700 14px var(--sans);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.fchip i{font-style:normal;font-weight:600;color:var(--muted);margin-left:4px}
+.fchip[aria-pressed="true"] i{color:var(--on-forest)}
+.fchip:hover{border-color:var(--forest)}
+.fchip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(17,48,31,.4)}
+.pcard[hidden],.pcard.more{display:none}
+.pimgbox{aspect-ratio:1/0.82;display:grid;place-items:center;padding:14px;background:#fff;overflow:hidden}
+.pimgbox img{max-height:100%;width:auto;object-fit:contain;transition:transform .7s var(--ease)}
+.pcard:hover .pimgbox img{transform:scale(1.06)}
+.pbody{padding:16px 18px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;flex:1}
+.pcat{font-size:12px;font-weight:800;color:var(--terra)}
+.pcard h3{font-size:21px;margin:4px 0 2px}
+.psize{font-size:13px;color:var(--muted);font-weight:600}
+.pdesc{font-size:14px;color:var(--muted);margin:10px 0 14px;flex:1;line-height:1.55}
+.pfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.cprice{font:500 17px var(--serif);color:var(--forest);line-height:1.2}
+.cprice.muted{font-size:15px}
+.cprice small{display:block;font:500 11.5px var(--sans);color:var(--muted);margin-top:3px}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:14px;box-shadow:none}
+.btn.sm svg{width:17px;height:17px}
+.pempty{padding:30px 0;color:var(--muted)}
+.pempty a{color:var(--forest);font-weight:700}
+.pmore{display:flex;justify-content:center;margin-top:26px}
+.pmore[hidden]{display:none}
 .shelf{margin-top:24px;border:1px dashed var(--gold);border-radius:var(--r);padding:24px 28px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .shelf p{max-width:720px;color:var(--muted)}
 .shelf b{color:var(--forest)}
@@ -426,6 +460,7 @@ footer li a:hover{color:var(--gold-lt)}
 }
 @media(max-width:1060px){
   .cards{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .topics{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
@@ -469,6 +504,15 @@ footer li a:hover{color:var(--gold-lt)}
 @media(max-width:620px){
   body{font-size:16px}
   .routines,.cards,.topics{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pbody{padding:12px 12px 14px}
+  .pcard h3{font-size:17px}
+  .pdesc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+  .pfoot .btn{width:100%}
+  .cprice{font-size:15px}
+  .shelf-head{align-items:stretch}
+  .psearch,.psearch input{display:block;width:100%}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}
   .topic{padding:26px 24px}
   .card3d{height:450px}
   .ctas .btn{flex:1 1 100%}
@@ -690,7 +734,7 @@ footer li a:hover{color:var(--gold-lt)}
     <p class="sr-only" aria-live="polite" id="pickStatus"></p>
     <div class="routines" id="routineGrid">
       <article class="routine" id="routine-foundation">
-        <div class="head"><div class="toprow"><span class="tag">Daily Foundation</span><div class="discs" aria-hidden="true"><span><img src="assets/img/p-provitality.webp" alt="" loading="lazy"></span><span><img src="assets/img/p-aloe.webp" alt="" loading="lazy"></span></div></div>
+        <div class="head"><div class="toprow"><span class="tag">Daily Foundation</span><div class="discs" aria-hidden="true"><span><img src="assets/products/2595.webp" alt="" loading="lazy"></span><span><img src="assets/products/2782.webp" alt="" loading="lazy"></span></div></div>
         <h3>One simple morning routine to cover your daily nutrition bases</h3>
         <p class="intro">For busy professionals and anyone who knows their diet has gaps. Whole-grain lipids and sterols, carotenoids, omega-3 and essential vitamins and minerals — in the amounts on the label.</p></div>
         <ul>
@@ -702,7 +746,7 @@ footer li a:hover{color:var(--gold-lt)}
           <a class="btn btn-wa" href="https://wa.me/2349068002166?text=FOUNDATION%20%E2%80%94%20please%20send%20me%20the%20Daily%20Foundation%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order this routine</span></a></div>
       </article>
       <article class="routine" id="routine-joints">
-        <div class="head"><div class="toprow"><span class="tag">Joint Comfort &amp; Active Living</span><div class="discs" aria-hidden="true"><span><img src="assets/img/p-fullmotion.webp" alt="" loading="lazy"></span></div></div>
+        <div class="head"><div class="toprow"><span class="tag">Joint Comfort &amp; Active Living</span><div class="discs" aria-hidden="true"><span><img src="assets/products/2505.webp" alt="" loading="lazy"></span></div></div>
         <h3>Support joint comfort and flexibility, so you can keep moving</h3>
         <p class="intro">For traders, teachers, drivers and anyone on their feet all day. Glucosamine plus an herbal comfort complex, paired with calcium and magnesium for bone support — a routine, not a promise.</p></div>
         <ul>
@@ -714,19 +758,19 @@ footer li a:hover{color:var(--gold-lt)}
           <a class="btn btn-wa" href="https://wa.me/2349068002166?text=JOINTS%20%E2%80%94%20please%20send%20me%20the%20Joint%20Comfort%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order this routine</span></a></div>
       </article>
       <article class="routine" id="routine-heart">
-        <div class="head"><div class="toprow"><span class="tag">Heart &amp; Brain Routine</span><div class="discs" aria-hidden="true"><span><img src="assets/img/p-omega.webp" alt="" loading="lazy"></span></div></div>
+        <div class="head"><div class="toprow"><span class="tag">Heart &amp; Brain Routine</span><div class="discs" aria-hidden="true"><span><img src="assets/products/2671.webp" alt="" loading="lazy"></span></div></div>
         <h3>A daily routine that supports heart health and brain function</h3>
         <p class="intro">For those thinking long-term. Omega-3s, garlic allium, lipotropic nutrients and CoQ10 — label amounts, approved claims, no scare tactics.</p></div>
         <ul>
           <li><span><b>Starter:</b> Garlic Allium Complex + Lipotropic Adjunct</span></li>
-          <li><span><b>Add:</b> Omega-3 Salmon Oil Plus — Bola uses it himself</span></li>
+          <li><span><b>Add:</b> Omega-3 Plus — Bola uses it himself</span></li>
           <li class="note"><span><b>Please note:</b> on medication or preparing for surgery? Talk to your doctor or pharmacist first</span></li>
         </ul>
         <div class="foot"><p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
           <a class="btn btn-wa" href="https://wa.me/2349068002166?text=HEART%20%E2%80%94%20please%20send%20me%20the%20Heart%20%26%20Brain%20options%20and%20current%20prices." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order this routine</span></a></div>
       </article>
       <article class="routine" id="routine-digestion">
-        <div class="head"><div class="toprow"><span class="tag">Digestion &amp; Fibre Routine</span><div class="discs" aria-hidden="true"><span><img src="assets/img/p-aloe.webp" alt="" loading="lazy"></span></div></div>
+        <div class="head"><div class="toprow"><span class="tag">Digestion &amp; Fibre Routine</span><div class="discs" aria-hidden="true"><span><img src="assets/products/2782.webp" alt="" loading="lazy"></span></div></div>
         <h3>Feel lighter in your routine: fibre + aloe, every day</h3>
         <p class="intro">For low-fibre diets and heavy after-meal feelings. Fibre to support regularity and fullness, Aloe Vera Plus to soothe the digestive system — Bola&rsquo;s monthly favourite, bought every month without fail.</p></div>
         <ul>
@@ -747,13 +791,13 @@ footer li a:hover{color:var(--gold-lt)}
   <div class="wrap">
     <div class="sec-head">
       <div><p class="kicker">On the table</p><h2 id="products-h">The products Bola <em>actually uses</em></h2></div>
-      <p class="lede">Start with one, if one is enough. Every order is genuine, sealed and in date, sourced through official NeoLife channels — and we follow up after it arrives. Turn a card for details.</p>
+      <p class="lede">Start with one, if one is enough. Every order is genuine, sealed and in date, sourced through official NeoLife channels — and we follow up after it arrives. Turn a card for details, or browse the full Nigerian range below.</p>
     </div>
     <div class="cards">
       <article class="card3d rv" aria-label="Aloe Vera Plus">
         <div class="flipper">
           <div class="face front">
-            <div class="ph"><img src="assets/img/p-aloe.webp" width="440" height="440" loading="lazy" alt="NeoLife Aloe Vera Plus orange drink, 1 litre bottle"></div>
+            <div class="ph"><img src="assets/products/2782.webp" width="520" height="520" loading="lazy" alt="NeoLife Aloe Vera Plus orange drink, 1 litre bottle"></div>
             <div class="meta"><div><p class="size">1 LITRE · ORANGE</p><h3>Aloe Vera Plus</h3></div>
               <button class="turn" type="button" aria-label="Show details for Aloe Vera Plus"><svg aria-hidden="true"><use href="#i-turn"/></svg></button></div>
           </div>
@@ -768,37 +812,38 @@ footer li a:hover{color:var(--gold-lt)}
       <article class="card3d rv" aria-label="Pro Vitality+">
         <div class="flipper">
           <div class="face front">
-            <div class="ph"><img src="assets/img/p-provitality.webp" width="440" height="440" loading="lazy" alt="NeoLife Pro Vitality daily whole food nutrition, box of 30 sachets"></div>
+            <div class="ph"><img src="assets/products/2595.webp" width="520" height="520" loading="lazy" alt="NeoLife Pro Vitality daily whole food nutrition, box of 30 sachets"></div>
             <div class="meta"><div><p class="size">30 DAILY SACHETS</p><h3>Pro Vitality+</h3></div>
               <button class="turn" type="button" aria-label="Show details for Pro Vitality+"><svg aria-hidden="true"><use href="#i-turn"/></svg></button></div>
           </div>
           <div class="face back">
             <p class="size">30 DAILY SACHETS</p><h3>Pro Vitality+</h3>
             <p>Daily whole-food nutrition in one sachet: Tre-en-en grain concentrates, carotenoids, omega-3s and essential vitamins and minerals. Bola carries his to work.</p>
+            <p class="gprice">₦61,500 – ₦90,000 <small>guide price</small></p>
             <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Pro%20Vitality%2B.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order on WhatsApp</span></a>
             <button class="turn" type="button" aria-label="Back to Pro Vitality+ photo"><svg aria-hidden="true"><use href="#i-turn"/></svg></button>
           </div>
         </div>
       </article>
-      <article class="card3d rv" aria-label="Omega-3 Salmon Oil Plus">
+      <article class="card3d rv" aria-label="Omega-3 Plus">
         <div class="flipper">
           <div class="face front">
-            <div class="ph"><img src="assets/img/p-omega.webp" width="240" height="429" loading="lazy" alt="NeoLife Omega-3 Salmon Oil Plus, 90 capsules"></div>
-            <div class="meta"><div><p class="size">90 CAPSULES</p><h3>Omega-3 Salmon Oil&nbsp;Plus</h3></div>
-              <button class="turn" type="button" aria-label="Show details for Omega-3 Salmon Oil Plus"><svg aria-hidden="true"><use href="#i-turn"/></svg></button></div>
+            <div class="ph"><img src="assets/products/2671.webp" width="520" height="520" loading="lazy" alt="NeoLife Omega-3 Plus, 90 capsules"></div>
+            <div class="meta"><div><p class="size">90 CAPSULES</p><h3>Omega-3 Plus</h3></div>
+              <button class="turn" type="button" aria-label="Show details for Omega-3 Plus"><svg aria-hidden="true"><use href="#i-turn"/></svg></button></div>
           </div>
           <div class="face back">
-            <p class="size">90 CAPSULES</p><h3>Omega-3 Salmon Oil Plus</h3>
-            <p>Eight omega-3 fatty acids from pure salmon oil and concentrated fish oils, screened for contaminants — daily support for heart and brain health routines.</p>
+            <p class="size">90 CAPSULES</p><h3>Omega-3 Plus</h3>
+            <p>All eight omega-3s involved in human nutrition, from pure salmon oil — daily support for heart, brain, eyes and flexible joints.</p>
             <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Omega-3%20Salmon%20Oil%20Plus.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order on WhatsApp</span></a>
-            <button class="turn" type="button" aria-label="Back to Omega-3 Salmon Oil Plus photo"><svg aria-hidden="true"><use href="#i-turn"/></svg></button>
+            <button class="turn" type="button" aria-label="Back to Omega-3 Plus photo"><svg aria-hidden="true"><use href="#i-turn"/></svg></button>
           </div>
         </div>
       </article>
       <article class="card3d rv" aria-label="Full Motion">
         <div class="flipper">
           <div class="face front">
-            <div class="ph"><img src="assets/img/p-fullmotion.webp" width="280" height="441" loading="lazy" alt="NeoLife Full Motion glucosamine complex, 90 tablets"></div>
+            <div class="ph"><img src="assets/products/2505.webp" width="520" height="520" loading="lazy" alt="NeoLife Full Motion glucosamine complex, 90 tablets"></div>
             <div class="meta"><div><p class="size">90 TABLETS</p><h3>Full Motion</h3></div>
               <button class="turn" type="button" aria-label="Show details for Full Motion"><svg aria-hidden="true"><use href="#i-turn"/></svg></button></div>
           </div>
@@ -811,8 +856,463 @@ footer li a:hover{color:var(--gold-lt)}
         </div>
       </article>
     </div>
+    <!-- CATALOGUE:START -->
+    <div class="shelf-head">
+      <div><p class="kicker">The full shelf</p><h3 class="shelf-title">Every NeoLife product <em>available in Nigeria</em></h3></div>
+      <label class="psearch"><span class="sr-only">Search products</span><input id="psearch" type="search" placeholder="Search e.g. vitamin C, joints, children" autocomplete="off"></label>
+    </div>
+    <div class="filters" role="group" aria-label="Filter products by need">
+        <button class="fchip" type="button" data-f="all" aria-pressed="true">All <i>36</i></button>
+        <button class="fchip" type="button" data-f="daily" aria-pressed="false">Daily nutrition <i>3</i></button>
+        <button class="fchip" type="button" data-f="heart" aria-pressed="false">Heart &amp; circulation <i>4</i></button>
+        <button class="fchip" type="button" data-f="immune" aria-pressed="false">Immune &amp; antioxidants <i>10</i></button>
+        <button class="fchip" type="button" data-f="digest" aria-pressed="false">Digestion &amp; fibre <i>3</i></button>
+        <button class="fchip" type="button" data-f="bones" aria-pressed="false">Joints, bones &amp; muscles <i>5</i></button>
+        <button class="fchip" type="button" data-f="energy" aria-pressed="false">Energy &amp; balance <i>3</i></button>
+        <button class="fchip" type="button" data-f="him-her" aria-pressed="false">For women &amp; men <i>2</i></button>
+        <button class="fchip" type="button" data-f="kids" aria-pressed="false">Children <i>3</i></button>
+        <button class="fchip" type="button" data-f="home" aria-pressed="false">Home &amp; garden <i>3</i></button>
+    </div>
+    <p class="sr-only" aria-live="polite" id="pcount"></p>
+    <div class="pgrid" id="pgrid">
+      <article class="pcard" data-cat="daily" data-name="pro vitality+ daily nutrition">
+        <div class="pimgbox"><img src="assets/products/2595.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Pro Vitality+, 30 daily sachets"></div>
+        <div class="pbody">
+          <p class="pcat">Daily nutrition</p>
+          <h3>Pro Vitality+</h3>
+          <p class="psize">30 daily sachets</p>
+          <p class="pdesc">Daily whole-food nutrition in one sachet: Tre-en-en, carotenoids, omega-3s, vitamins and minerals. Bola carries his to work.</p>
+          <div class="pfoot"><p class="cprice">₦61,500 – ₦90,000<small>Guide price · confirmed on WhatsApp</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Pro%20Vitality%2B%20%2830%20daily%20sachets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Pro Vitality+ on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="daily" data-name="formula iv plus daily nutrition">
+        <div class="pimgbox"><img src="assets/products/2556.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Formula IV Plus, 30 or 60 sachets"></div>
+        <div class="pbody">
+          <p class="pcat">Daily nutrition</p>
+          <h3>Formula IV Plus</h3>
+          <p class="psize">30 or 60 sachets</p>
+          <p class="pdesc">Broad-spectrum vitamins and minerals with extra Tre-en-en grain concentrates, in an iron-free formula.</p>
+          <div class="pfoot"><p class="cprice">60 sachets: ₦52,750<small>Guide price · confirmed on WhatsApp</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Formula%20IV%20Plus%20%2830%20or%2060%20sachets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Formula IV Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="daily" data-name="tre-en-en grain concentrates daily nutrition">
+        <div class="pimgbox"><img src="assets/products/2130.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Tre-en-en Grain Concentrates, 60 or 120 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Daily nutrition</p>
+          <h3>Tre-en-en Grain Concentrates</h3>
+          <p class="psize">60 or 120 capsules</p>
+          <p class="pdesc">Whole-grain concentrates that help your cells use nutrients efficiently, for everyday energy and vitality.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Tre-en-en%20Grain%20Concentrates%20%2860%20or%20120%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Tre-en-en Grain Concentrates on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="bones" data-name="vegan d joints, bones &amp; muscles">
+        <div class="pimgbox"><img src="assets/products/2520.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vegan D, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Joints, bones &amp; muscles</p>
+          <h3>Vegan D</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Whole-food vitamin D₂ and D₃ for normal immune function and the calcium absorption that keeps bones strong.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vegan%20D%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vegan D on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="heart" data-name="omega-3 plus heart &amp; circulation">
+        <div class="pimgbox"><img src="assets/products/2671.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Omega-3 Plus, 90 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Heart &amp; circulation</p>
+          <h3>Omega-3 Plus</h3>
+          <p class="psize">90 capsules</p>
+          <p class="pdesc">All eight omega-3s from pure salmon oil, to support the heart, brain, eyes and flexible joints.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Omega-3%20Plus%20%2890%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Omega-3 Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="heart" data-name="garlic allium complex heart &amp; circulation">
+        <div class="pimgbox"><img src="assets/products/2857.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Garlic Allium Complex, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Heart &amp; circulation</p>
+          <h3>Garlic Allium Complex</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">Garlic phytonutrients to support healthy blood lipid levels and immune responses — without garlic breath.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Garlic%20Allium%20Complex%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Garlic Allium Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="heart" data-name="lipotropic adjunct heart &amp; circulation">
+        <div class="pimgbox"><img src="assets/products/2509.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Lipotropic Adjunct, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Heart &amp; circulation</p>
+          <h3>Lipotropic Adjunct</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Lipotropic nutrients that help keep fats emulsified in the bloodstream, as part of a heart-health routine.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Lipotropic%20Adjunct%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Lipotropic Adjunct on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="heart" data-name="coq10 heart &amp; circulation">
+        <div class="pimgbox"><img src="assets/products/2513.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife CoQ10, 60 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Heart &amp; circulation</p>
+          <h3>CoQ10</h3>
+          <p class="psize">60 capsules</p>
+          <p class="pdesc">Coenzyme Q10 for cellular energy production and healthy heart function.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20CoQ10%20%2860%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order CoQ10 on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="vitamin e 200 iu immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2774.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vitamin E 200 IU, 60 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Vitamin E 200 IU</h3>
+          <p class="psize">60 capsules</p>
+          <p class="pdesc">Fat-soluble antioxidant vitamin E to support the heart, brain and immune function.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vitamin%20E%20200%20IU%20%2860%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vitamin E 200 IU on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="wheat germ oil immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2561.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Wheat Germ Oil, 60 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Wheat Germ Oil</h3>
+          <p class="psize">60 capsules</p>
+          <p class="pdesc">Cold-pressed wheat germ oil, naturally rich in antioxidant vitamin E.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Wheat%20Germ%20Oil%20%2860%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Wheat Germ Oil on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="phytodefence immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2503.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife PhytoDefence, 30 sachets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>PhytoDefence</h3>
+          <p class="psize">30 sachets</p>
+          <p class="pdesc">A daily phytonutrient pack with the power of six servings of fruits and vegetables, including Carotenoid Complex.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20PhytoDefence%20%2830%20sachets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order PhytoDefence on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="carotenoid complex immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2564.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Carotenoid Complex, 30 or 90 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Carotenoid Complex</h3>
+          <p class="psize">30 or 90 capsules</p>
+          <p class="pdesc">Carotenoids from whole fruits and vegetables to support normal immune function.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Carotenoid%20Complex%20%2830%20or%2090%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Carotenoid Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="flavonoid complex immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2790.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Flavonoid Complex, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Flavonoid Complex</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">Concentrated antioxidant flavonoids from a wide variety of fruits and vegetables.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Flavonoid%20Complex%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Flavonoid Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="cruciferous plus immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2892.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Cruciferous Plus, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Cruciferous Plus</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">The phytonutrients of broccoli, cabbage and other cruciferous vegetables in one tablet.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Cruciferous%20Plus%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Cruciferous Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="beta guard immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2788.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Beta Guard, 100 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Beta Guard</h3>
+          <p class="psize">100 tablets</p>
+          <p class="pdesc">Antioxidants with B vitamins, zinc, chromium and selenium to support the body&#x27;s natural detox processes.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Beta%20Guard%20%28100%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Beta Guard on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="chelated zinc immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2787.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Chelated Zinc, 100 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Chelated Zinc</h3>
+          <p class="psize">100 tablets</p>
+          <p class="pdesc">Gentle, well-absorbed zinc for immune function, skin and cellular repair.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Chelated%20Zinc%20%28100%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Chelated Zinc on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="chewable all-c immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2512.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Chewable All-C, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Chewable All-C</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Chewable vitamin C with whole-orange phytonutrients, to support immune function. Children like them too.</p>
+          <div class="pfoot"><p class="cprice">₦29,200<small>Guide price · confirmed on WhatsApp</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Chewable%20All-C%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Chewable All-C on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="immune" data-name="vitamin c sustained release immune &amp; antioxidants">
+        <div class="pimgbox"><img src="assets/products/2551.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vitamin C Sustained Release, 100 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Immune &amp; antioxidants</p>
+          <h3>Vitamin C Sustained Release</h3>
+          <p class="psize">100 tablets</p>
+          <p class="pdesc">500 mg of vitamin C per tablet, released slowly over about six hours.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vitamin%20C%20Sustained%20Release%20%28100%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vitamin C Sustained Release on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="digest" data-name="aloe vera plus digestion &amp; fibre">
+        <div class="pimgbox"><img src="assets/products/2782.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Aloe Vera Plus, 1 litre · Orange"></div>
+        <div class="pbody">
+          <p class="pcat">Digestion &amp; fibre</p>
+          <h3>Aloe Vera Plus</h3>
+          <p class="psize">1 litre · Orange</p>
+          <p class="pdesc">Bola&#x27;s all-time favourite. A refreshing aloe drink with a herbal blend to soothe the digestive system.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Aloe%20Vera%20Plus%20%281%20litre%20%C2%B7%20Orange%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Aloe Vera Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="digest" data-name="fibre tablets (neo fibre) digestion &amp; fibre">
+        <div class="pimgbox"><img src="assets/products/2789.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Fibre Tablets (Neo Fibre), 120 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Digestion &amp; fibre</p>
+          <h3>Fibre Tablets (Neo Fibre)</h3>
+          <p class="psize">120 tablets</p>
+          <p class="pdesc">Soluble and insoluble fibre to support regularity and a pleasant feeling of fullness before meals.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Fibre%20Tablets%20%28Neo%20Fibre%29%20%28120%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Fibre Tablets (Neo Fibre) on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="digest" data-name="all natural fibre digestion &amp; fibre">
+        <div class="pimgbox"><img src="assets/products/2504.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife All Natural Fibre, 510 g powder"></div>
+        <div class="pbody">
+          <p class="pcat">Digestion &amp; fibre</p>
+          <h3>All Natural Fibre</h3>
+          <p class="psize">510 g powder</p>
+          <p class="pdesc">Fibre powder for drinks and recipes, to support regularity and digestive health.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20All%20Natural%20Fibre%20%28510%20g%20powder%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order All Natural Fibre on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="bones" data-name="full motion joints, bones &amp; muscles">
+        <div class="pimgbox"><img src="assets/products/2505.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Full Motion, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Joints, bones &amp; muscles</p>
+          <h3>Full Motion</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Glucosamine with herbs and minerals to help promote joint comfort and flexibility. Shellfish-derived.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Full%20Motion%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Full Motion on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="bones" data-name="chelated cal-mag with d3 joints, bones &amp; muscles">
+        <div class="pimgbox"><img src="assets/products/2722.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Chelated Cal-Mag with D3, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Joints, bones &amp; muscles</p>
+          <h3>Chelated Cal-Mag with D3</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Calcium, magnesium and 500 IU vitamin D3 for strong bones and teeth, and nerve and muscle function.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Chelated%20Cal-Mag%20with%20D3%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Chelated Cal-Mag with D3 on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="bones" data-name="magnesium complex joints, bones &amp; muscles">
+        <div class="pimgbox"><img src="assets/products/2723.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Magnesium Complex, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Joints, bones &amp; muscles</p>
+          <h3>Magnesium Complex</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">Magnesium for energy production, muscle function and bone health.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Magnesium%20Complex%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Magnesium Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="bones" data-name="ami-tone joints, bones &amp; muscles">
+        <div class="pimgbox"><img src="assets/products/2770.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Ami-Tone, 90 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Joints, bones &amp; muscles</p>
+          <h3>Ami-Tone</h3>
+          <p class="psize">90 tablets</p>
+          <p class="pdesc">Free-form amino acids to support lean muscle tone and an efficient metabolism.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Ami-Tone%20%2890%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Ami-Tone on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="energy" data-name="vitamin b complex energy &amp; balance">
+        <div class="pimgbox"><img src="assets/products/2541.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vitamin B Complex, 60 tablets · sustained release"></div>
+        <div class="pbody">
+          <p class="pcat">Energy &amp; balance</p>
+          <h3>Vitamin B Complex</h3>
+          <p class="psize">60 tablets · sustained release</p>
+          <p class="pdesc">B vitamins released steadily through the day to help turn food into energy and support the nervous system.</p>
+          <div class="pfoot"><p class="cprice">₦55,200 – ₦60,720<small>Guide price · confirmed on WhatsApp</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vitamin%20B%20Complex%20%2860%20tablets%20%C2%B7%20sustained%20release%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vitamin B Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="energy" data-name="neolifetea energy &amp; balance">
+        <div class="pimgbox"><img src="assets/products/2915.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife NeoLifeTea, 15 sticks"></div>
+        <div class="pbody">
+          <p class="pcat">Energy &amp; balance</p>
+          <h3>NeoLifeTea</h3>
+          <p class="psize">15 sticks</p>
+          <p class="pdesc">An energising herbal tea blend for a refreshing, gentle pick-me-up.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20NeoLifeTea%20%2815%20sticks%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order NeoLifeTea on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="energy" data-name="botanical healthy balance energy &amp; balance">
+        <div class="pimgbox"><img src="assets/products/2515.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Botanical Healthy Balance, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Energy &amp; balance</p>
+          <h3>Botanical Healthy Balance</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">Cinnamon, turmeric and other botanicals to support normal blood glucose levels, alongside a balanced diet.</p>
+          <div class="pfoot"><p class="cprice">₦31,000 – ₦48,000<small>Guide price · confirmed on WhatsApp</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Botanical%20Healthy%20Balance%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Botanical Healthy Balance on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="him-her" data-name="feminine herbal complex for women &amp; men">
+        <div class="pimgbox"><img src="assets/products/2896.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Feminine Herbal Complex, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">For women &amp; men</p>
+          <h3>Feminine Herbal Complex</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">A herbal blend to support women&#x27;s cyclical needs, comfort and calm.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Feminine%20Herbal%20Complex%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Feminine Herbal Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="him-her" data-name="masculine herbal complex for women &amp; men">
+        <div class="pimgbox"><img src="assets/products/2897.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Masculine Herbal Complex, 60 tablets"></div>
+        <div class="pbody">
+          <p class="pcat">For women &amp; men</p>
+          <h3>Masculine Herbal Complex</h3>
+          <p class="psize">60 tablets</p>
+          <p class="pdesc">A herbal blend to support men&#x27;s vitality and healthy prostate function.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Masculine%20Herbal%20Complex%20%2860%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Masculine Herbal Complex on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="kids" data-name="vita squares children">
+        <div class="pimgbox"><img src="assets/products/2893.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vita Squares, 180 chewable tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Children</p>
+          <h3>Vita Squares</h3>
+          <p class="psize">180 chewable tablets</p>
+          <p class="pdesc">A chewable multivitamin for children: 18 vitamins and minerals plus Tre-en-en, with no artificial colours.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vita%20Squares%20%28180%20chewable%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vita Squares on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="kids" data-name="vita guard children">
+        <div class="pimgbox"><img src="assets/products/2894.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Vita Guard, 120 chewable tablets"></div>
+        <div class="pbody">
+          <p class="pcat">Children</p>
+          <h3>Vita Guard</h3>
+          <p class="psize">120 chewable tablets</p>
+          <p class="pdesc">Chewable antioxidants for children with whole-food carotenoids, from natural fruit essences.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Vita%20Guard%20%28120%20chewable%20tablets%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Vita Guard on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="kids" data-name="smart 8 plus children">
+        <div class="pimgbox"><img src="assets/products/2670N.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Smart 8 Plus, 60 capsules"></div>
+        <div class="pbody">
+          <p class="pcat">Children</p>
+          <h3>Smart 8 Plus</h3>
+          <p class="psize">60 capsules</p>
+          <p class="pdesc">Salmon-oil omega-3s to support brain, eye and nerve development in children, and brain health in adults.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Smart%208%20Plus%20%2860%20capsules%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Smart 8 Plus on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="home" data-name="ldc light duty cleaner home &amp; garden">
+        <div class="pimgbox"><img src="assets/products/2021.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife LDC Light Duty Cleaner, 1 litre"></div>
+        <div class="pbody">
+          <p class="pcat">Home &amp; garden</p>
+          <h3>LDC Light Duty Cleaner</h3>
+          <p class="psize">1 litre</p>
+          <p class="pdesc">A mild, biodegradable, phosphate-free cleaner for dishes, hand washing and kitchen surfaces.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20LDC%20Light%20Duty%20Cleaner%20%281%20litre%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order LDC Light Duty Cleaner on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="home" data-name="super 10 home &amp; garden">
+        <div class="pimgbox"><img src="assets/products/2016.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Super 10, 1 litre"></div>
+        <div class="pbody">
+          <p class="pcat">Home &amp; garden</p>
+          <h3>Super 10</h3>
+          <p class="psize">1 litre</p>
+          <p class="pdesc">Concentrated heavy-duty cleaner for stubborn stains, floors and grease — a little goes a long way.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Super%2010%20%281%20litre%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Super 10 on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-cat="home" data-name="super gro home &amp; garden">
+        <div class="pimgbox"><img src="assets/products/2742.webp" width="520" height="520" loading="lazy" decoding="async" alt="NeoLife Super Gro, 1 or 5 litres"></div>
+        <div class="pbody">
+          <p class="pcat">Home &amp; garden</p>
+          <h3>Super Gro</h3>
+          <p class="psize">1 or 5 litres</p>
+          <p class="pdesc">A wetting agent that helps water soak into the soil and reduces run-off, for farms and gardens.</p>
+          <div class="pfoot"><p class="cprice muted">Price on WhatsApp<small>Today's price confirmed before you pay</small></p>
+            <a class="btn btn-wa sm" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Super%20Gro%20%281%20or%205%20litres%29.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener" aria-label="Order Super Gro on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="pempty" id="pempty" hidden>No product matches that search. <a href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20looking%20for%20a%20specific%20NeoLife%20product." target="_blank" rel="noopener">Ask Bola on WhatsApp</a> — he&rsquo;ll check current stock.</p>
+    <div class="pmore"><button class="btn btn-line" id="pmore" type="button"><span data-roll>Show all 36 products</span></button></div>
+    <!-- CATALOGUE:END -->
     <div class="shelf rv">
-      <p><b>Looking for something else?</b> Tre-en-en, Cal-Mag, PhytoDefence, NeoLifeShake, children&rsquo;s nutrition, Nutriance personal care and home care are all available to order. Tell Bola what you need — if it isn&rsquo;t right for you, he&rsquo;ll say so.</p>
+      <p><b>Can&rsquo;t see what you need?</b> NeoLife&rsquo;s Nigerian range changes from time to time. Tell Bola what you&rsquo;re looking for — he&rsquo;ll check current stock, and if it isn&rsquo;t right for you, he&rsquo;ll say so.</p>
       <a class="btn btn-line" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20looking%20for%20a%20specific%20NeoLife%20product." target="_blank" rel="noopener"><span data-roll>Ask for a product</span></a>
     </div>
   </div>
@@ -1224,6 +1724,42 @@ $$('.card3d').forEach(card => {
   }));
   if (FINE) { card.addEventListener('mouseenter', () => set(true)); card.addEventListener('mouseleave', () => set(false)); }
 });
+
+/* ---------- catalogue: filter, search, show more ---------- */
+(function catalogue() {
+  const grid = $('#pgrid'); if (!grid) return;
+  const cards = $$('.pcard', grid), chips = $$('.fchip'), search = $('#psearch'), more = $('#pmore'), empty = $('#pempty'), live = $('#pcount');
+  const LIMIT = innerWidth < 620 ? 6 : 8;
+  let cat = 'all', expanded = false;
+  function apply(animate) {
+    const state = animate && G && window.Flip && !RM ? Flip.getState(cards) : null;
+    const q = search.value.trim().toLowerCase();
+    const filtering = cat !== 'all' || q;
+    let shown = 0;
+    cards.forEach(c => {
+      const match = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q) || c.textContent.toLowerCase().includes(q));
+      c.hidden = !match;
+      if (match) shown++;
+      c.classList.toggle('more', match && !filtering && !expanded && shown > LIMIT);
+    });
+    more.parentElement.hidden = filtering || expanded;
+    empty.hidden = shown > 0;
+    live.textContent = shown + (shown === 1 ? ' product' : ' products') + ' shown.';
+    if (state) Flip.from(state, { duration: 0.6, ease: 'expo.inOut', absolute: true,
+      onEnter: els => G.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5 }),
+      onLeave: els => G.to(els, { opacity: 0, scale: 0.92, duration: 0.3 }),
+      onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
+    else window.ScrollTrigger && ScrollTrigger.refresh();
+  }
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    cat = ch.dataset.f;
+    chips.forEach(c => c.setAttribute('aria-pressed', c === ch));
+    apply(true);
+  }));
+  let timer; search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 160); });
+  more.addEventListener('click', () => { expanded = true; apply(true); });
+  apply(false);
+})();
 
 /* ---------- FAQ: smooth open/close ---------- */
 $$('details').forEach(d => {
