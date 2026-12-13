@@ -197,6 +197,15 @@ html:not(.js) .statement .w{opacity:1}
 .stat b{font:300 clamp(56px,6.4vw,96px)/.9 var(--serif);letter-spacing:-.04em;color:var(--gold-lt);font-variant-numeric:tabular-nums}
 .stat sup{font:500 clamp(16px,1.6vw,22px) var(--serif);color:var(--gold-lt);vertical-align:top;margin-left:4px;position:relative;top:.4em}
 .stat span{display:block;margin-top:14px;font-size:14.5px;color:var(--on-forest);max-width:220px}
+.signed{display:flex;align-items:center;gap:14px;margin-top:28px}
+.signed img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.signed b{display:block;font:italic 400 30px/1 var(--serif);color:var(--terra);margin-bottom:4px}
+.signed span{font-size:14px;color:var(--muted)}
+.says{font-style:italic;font-family:var(--serif);font-size:1.04em;color:var(--forest);white-space:normal}
+.says i{font-style:normal;font-family:var(--sans);font-size:.86em;font-weight:700;color:var(--terra);white-space:nowrap}
+.dark .says,.routine.featured .says,.back .says{color:var(--ivory)}
+.back .says{display:block;margin-bottom:8px;font-size:1.12em}
+.dark .says i,.routine.featured .says i,.back .says i{color:var(--gold-lt)}
 .commit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
 .commit div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .commit div:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(17,48,31,.35)}
@@ -631,8 +640,9 @@ footer li a:hover{color:var(--gold-lt)}
 <!-- ================= PROMISE (word reveal) ================= -->
 <section class="promise" aria-labelledby="promise-h">
   <div class="wrap">
-    <h2 class="kicker" id="promise-h">Our promise</h2>
-    <p class="statement" id="statement">Bola <span class="pimg"><img src="assets/trail/t1.webp" alt=""></span> used these products for over two years before ever offering them to anyone else. That order matters <span class="pimg"><img src="assets/trail/t4.webp" alt=""></span> — honest guidance, genuine products, delivered anywhere in Nigeria <span class="pimg"><img src="assets/trail/t5.webp" alt=""></span>, from someone who uses them herself.</p>
+    <h2 class="kicker" id="promise-h">A note from Bola</h2>
+    <p class="statement" id="statement">I&rsquo;m Bola. <span class="pimg"><img src="assets/trail/t1.webp" alt=""></span> I used these products for over two years before I offered them to anyone. So when I recommend something <span class="pimg"><img src="assets/trail/t4.webp" alt=""></span>, it&rsquo;s because it truly fits your life — and if you don&rsquo;t need it, I&rsquo;ll tell you that too. <span class="pimg"><img src="assets/trail/t5.webp" alt=""></span></p>
+    <p class="signed rv"><img src="assets/img/logo.webp" alt="" width="44" height="44"><span><b>Bola</b>Abimbola, founder of The Wholesome Table</span></p>
     <div class="stats rv">
       <div class="stat"><b data-count="2">2</b><sup>+</sup><span>years Bola used these products herself before selling them</span></div>
       <div class="stat"><b data-count="36">36</b><sup>+FCT</sup><span>states we deliver to — anywhere in Nigeria</span></div>
@@ -741,7 +751,7 @@ footer li a:hover{color:var(--gold-lt)}
         <p class="intro">For busy professionals and anyone who knows their diet has gaps. Whole-grain lipids and sterols, carotenoids, omega-3 and essential vitamins and minerals — in the amounts on the label.</p></div>
         <ul>
           <li><span><b>Starter:</b> Tre-en-en Grain Concentrates + Aloe Vera Plus</span></li>
-          <li><span><b>Premium:</b> Pro Vitality+ daily sachets + Aloe Vera Plus — Bola&rsquo;s own routine; one sachet she can carry to work</span></li>
+          <li><span><b>Premium:</b> Pro Vitality+ daily sachets + Aloe Vera Plus <span class="says">&ldquo;My own routine. One sachet in my bag on work days.&rdquo; <i>— Bola</i></span></span></li>
           <li><span>Lasts about a month. We remind you before you run out — no pressure</span></li>
         </ul>
         <div class="foot"><p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
@@ -765,7 +775,7 @@ footer li a:hover{color:var(--gold-lt)}
         <p class="intro">For those thinking long-term. Omega-3s, garlic allium, lipotropic nutrients and CoQ10 — label amounts, approved claims, no scare tactics.</p></div>
         <ul>
           <li><span><b>Starter:</b> Garlic Allium Complex + Lipotropic Adjunct</span></li>
-          <li><span><b>Add:</b> Omega-3 Plus — Bola uses it herself</span></li>
+          <li><span><b>Add:</b> Omega-3 Plus <span class="says">&ldquo;I take it myself.&rdquo; <i>— Bola</i></span></span></li>
           <li class="note"><span><b>Please note:</b> on medication or preparing for surgery? Talk to your doctor or pharmacist first</span></li>
         </ul>
         <div class="foot"><p class="price">Starter &amp; core options<small>Today&rsquo;s price + delivery confirmed before you pay</small></p>
@@ -774,7 +784,7 @@ footer li a:hover{color:var(--gold-lt)}
       <article class="routine" id="routine-digestion">
         <div class="head"><div class="toprow"><span class="tag">Digestion &amp; Fibre Routine</span><div class="discs" aria-hidden="true"><span><img src="assets/products/2782.webp" alt="" loading="lazy"></span></div></div>
         <h3>Feel lighter in your routine: fibre + aloe, every day</h3>
-        <p class="intro">For low-fibre diets and heavy after-meal feelings. Fibre to support regularity and fullness, Aloe Vera Plus to soothe the digestive system — Bola&rsquo;s monthly favourite, bought every month without fail.</p></div>
+        <p class="intro">For low-fibre diets and heavy after-meal feelings. Fibre to support regularity and fullness, Aloe Vera Plus to soothe the digestive system. <span class="says">&ldquo;My monthly favourite — I buy it every month without fail.&rdquo; <i>— Bola</i></span></p></div>
         <ul>
           <li><span><b>Starter:</b> Aloe Vera Plus, 1 litre (orange)</span></li>
           <li><span><b>Core:</b> Aloe Vera Plus + Fibre Tablets</span></li>
@@ -805,7 +815,7 @@ footer li a:hover{color:var(--gold-lt)}
           </div>
           <div class="face back">
             <p class="size">1 LITRE · ORANGE</p><h3>Aloe Vera Plus</h3>
-            <p>Bola&rsquo;s all-time favourite. A refreshing orange-flavoured aloe drink with a herbal tea blend, made to soothe the digestive system and make daily hydration easy.</p>
+            <p><span class="says">&ldquo;My all-time favourite.&rdquo; <i>— Bola</i></span> A refreshing orange-flavoured aloe drink with a herbal tea blend, made to soothe the digestive system and make daily hydration easy.</p>
             <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Aloe%20Vera%20Plus%20(1%20litre).%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order on WhatsApp</span></a>
             <button class="turn" type="button" aria-label="Back to Aloe Vera Plus photo"><svg aria-hidden="true"><use href="#i-turn"/></svg></button>
           </div>
@@ -820,7 +830,7 @@ footer li a:hover{color:var(--gold-lt)}
           </div>
           <div class="face back">
             <p class="size">30 DAILY SACHETS</p><h3>Pro Vitality+</h3>
-            <p>Daily whole-food nutrition in one sachet: Tre-en-en grain concentrates, carotenoids, omega-3s and essential vitamins and minerals. Bola carries hers to work.</p>
+            <p>Daily whole-food nutrition in one sachet: Tre-en-en grain concentrates, carotenoids, omega-3s and essential vitamins and minerals. <span class="says">&ldquo;I carry mine to work.&rdquo; <i>— Bola</i></span></p>
             <p class="gprice">₦61,500 – ₦90,000 <small>guide price</small></p>
             <a class="btn btn-wa" href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27d%20like%20to%20order%20Pro%20Vitality%2B.%20Please%20confirm%20the%20current%20price%20and%20delivery." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-roll>Order on WhatsApp</span></a>
             <button class="turn" type="button" aria-label="Back to Pro Vitality+ photo"><svg aria-hidden="true"><use href="#i-turn"/></svg></button>
@@ -1366,7 +1376,7 @@ footer li a:hover{color:var(--gold-lt)}
       <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sealB" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#sealB">FOOD FIRST · ROUTINE SECOND · NO HYPE · </textPath></text></svg><img src="assets/img/logo.webp" alt="" width="46" height="46"></div></div>
     <div>
       <p class="kicker">About Bola</p>
-      <h2 id="about-h">I used these products for two years <em>before I ever tried to sell them.</em></h2>
+      <h2 id="about-h">From my own routine <em>to your table.</em></h2>
       <ul class="creds"><li>Environmental Health Science</li><li>2+ years a NeoLife user</li><li>Personal follow-up</li></ul>
       <p>I&rsquo;m <b>Abimbola — Bola</b>. My background is in <b>Environmental Health Science</b>, and for over two years NeoLife products were simply part of my own routine: Pro Vitality in my bag on work days, Aloe Vera Plus in the fridge every single month.</p>
       <p>The Wholesome Table is where that personal routine becomes honest guidance for other Nigerian homes. Temi hosts our lessons; I handle your questions, your order, and your follow-up personally — <b>delivered anywhere in Nigeria</b>, from Lagos to Akure and everywhere between.</p>
