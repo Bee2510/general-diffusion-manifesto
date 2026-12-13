@@ -25,7 +25,7 @@ CATS = [
 
 # code, name, size, category, description, price
 PRODUCTS = [
-    ("2595", "Pro Vitality+", "30 daily sachets", "daily", "Daily whole-food nutrition in one sachet: Tre-en-en, carotenoids, omega-3s, vitamins and minerals. Bola carries his to work.", "₦61,500 – ₦90,000"),
+    ("2595", "Pro Vitality+", "30 daily sachets", "daily", "Daily whole-food nutrition in one sachet: Tre-en-en, carotenoids, omega-3s, vitamins and minerals. Bola carries hers to work.", "₦61,500 – ₦90,000"),
     ("2556", "Formula IV Plus", "30 or 60 sachets", "daily", "Broad-spectrum vitamins and minerals with extra Tre-en-en grain concentrates, in an iron-free formula.", "60 sachets: ₦52,750"),
     ("2130", "Tre-en-en Grain Concentrates", "60 or 120 capsules", "daily", "Whole-grain concentrates that help your cells use nutrients efficiently, for everyday energy and vitality.", ""),
     ("2520", "Vegan D", "90 tablets", "bones", "Whole-food vitamin D₂ and D₃ for normal immune function and the calcium absorption that keeps bones strong.", ""),
@@ -103,7 +103,7 @@ def build():
     <div class="pgrid" id="pgrid">
 {chr(10).join(card(*p) for p in PRODUCTS)}
     </div>
-    <p class="pempty" id="pempty" hidden>No product matches that search. <a href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20looking%20for%20a%20specific%20NeoLife%20product." target="_blank" rel="noopener">Ask Bola on WhatsApp</a> — he&rsquo;ll check current stock.</p>
+    <p class="pempty" id="pempty" hidden>No product matches that search. <a href="https://wa.me/2349068002166?text=Hello%20Bola%2C%20I%27m%20looking%20for%20a%20specific%20NeoLife%20product." target="_blank" rel="noopener">Ask Bola on WhatsApp</a> — she&rsquo;ll check current stock.</p>
     <div class="pmore"><button class="btn btn-line" id="pmore" type="button"><span data-roll>Show all {len(PRODUCTS)} products</span></button></div>
     <!-- CATALOGUE:END -->'''
     s2, n = re.subn(r"<!-- CATALOGUE:START -->.*?<!-- CATALOGUE:END -->", lambda m: block, s, flags=re.S)
